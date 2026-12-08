@@ -8,10 +8,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Stack
 
-**Current:** Vite 8, React 19, TypeScript 6 (pinned to `~6.0` — `typescript-eslint` does not support TS 7 yet; do not upgrade), TanStack Router 1.170.46 (file-based, `src/routes/`), TanStack Query 5.108.4.
+**Current:** Vite 8, React 19, TypeScript 6 (pinned to `~6.0` — `typescript-eslint` does not support TS 7 yet; do not upgrade), TanStack Router 1.170.46 (file-based, `src/routes/`), TanStack Query 5.108.4, Tailwind CSS v4, shadcn/ui (radix-nova preset, Radix primitives, Lucide icons).
 
 **Planned — not installed; do not add unless the task asks:**
-Tailwind CSS + shadcn/ui + Motion, React Hook Form + Zod, Supabase (Postgres, Auth, RLS, Realtime, Edge Functions), Vitest + Testing Library, pgTAP.
+Motion, React Hook Form + Zod, Supabase (Postgres, Auth, RLS, Realtime, Edge Functions), Vitest + Testing Library, pgTAP.
 
 ## Environment
 
@@ -58,6 +58,18 @@ import { formatDate } from "@/lib/utils/formatDate";
 Within each group, lines are sorted by length shortest-first. Side-effect imports go first in the local group (manually — ESLint `perfectionist` enforces length-sort but not side-effect position).
 
 Do not use `eslint-disable` comments, `@ts-ignore`, non-null assertions (`!`), or loosen types to silence errors. Fix the cause using the library's documented approach, or stop and report.
+
+## UI / shadcn
+
+shadcn components live in `src/components/ui/` and are progressively restyled to match the Pawspital "toy clinic" look inside that directory.
+
+Color tokens: our design tokens in `src/styles/theme.css` are the single source of truth. Inside `@theme static`, there is a shadcn alias block that maps shadcn semantic names (`--color-background`, `--color-primary`, etc.) to our token names (`--color-canvas`, `--color-coral`, etc.). **Our own product code always uses the token names directly (e.g. `bg-canvas`, `text-ink`, `border-line-calm`). Only files in `src/components/ui/` may use the shadcn semantic names (e.g. `bg-background`, `text-foreground`, `border-border`).** Never add or change the alias block from outside `src/styles/theme.css`.
+
+No dark mode: `@custom-variant dark` is not defined; `dark:` classes in shadcn components simply have no effect.
+
+## Testing
+
+Test files inside `src/routes/` must be prefixed with `-` so TanStack Router's `routeFileIgnorePrefix` skips them, e.g. `-ui.test.tsx`.
 
 ## Supabase (local)
 

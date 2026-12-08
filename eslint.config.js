@@ -92,5 +92,12 @@ export default defineConfig([
             "react-refresh/only-export-components": "off",
         },
     },
+    {
+        // shadcn components intentionally export both components and variant helpers
+        files: ["src/components/ui/**/*.{ts,tsx}"],
+        rules: {
+            "react-refresh/only-export-components": "off",
+        },
+    },
     prettierConfig,
 ]);
