@@ -3,6 +3,9 @@ import "@testing-library/jest-dom/vitest";
 import { afterEach } from "vitest";
 import { cleanup, configure } from "@testing-library/react";
 
+// jsdom does not implement window.scrollTo; TanStack Router calls it to restore scroll position
+window.scrollTo = () => {};
+
 // testing-library renders into document.body; cleanup removes those DOM nodes after each test
 afterEach(() => {
     cleanup();
