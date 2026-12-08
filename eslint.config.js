@@ -52,7 +52,7 @@ const perfectionistRules = {
 };
 
 export default defineConfig([
-    globalIgnores(["dist", "src/routeTree.gen.ts"]),
+    globalIgnores(["dist", "src/routeTree.gen.ts", "supabase"]),
     {
         files: ["**/*.{ts,tsx}"],
         extends: [
