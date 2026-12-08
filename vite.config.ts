@@ -1,12 +1,18 @@
 // outsource dependencies
-import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { defineConfig } from "vitest/config";
 import tanstackRouter from "@tanstack/router-plugin/vite";
 
-// https://vite.dev/config/
 export default defineConfig({
     plugins: [
         tanstackRouter({ target: "react", autoCodeSplitting: true }),
         react(),
     ],
+    test: {
+        globals: false,
+        environment: "jsdom",
+        testTimeout: 15_000,
+        setupFiles: ["./test/setup.ts"],
+        include: ["src/**/*.test.{ts,tsx}", "test/**/*.test.{ts,tsx}"],
+    },
 });

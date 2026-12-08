@@ -37,7 +37,10 @@ jobs:
       - name: Type check
         run: pnpm typecheck
 
-      # Unit and e2e tests will be added in later PRs
+      - name: Unit tests
+        run: pnpm test
+
+      # E2e tests will be added in a later PR
 
       - name: Build
         run: pnpm build

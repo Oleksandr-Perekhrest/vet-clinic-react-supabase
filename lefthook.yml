@@ -9,7 +9,6 @@ pre-commit:
       stage_fixed: true
 
 pre-push:
-  # tests will be added once Vitest is configured
   jobs:
     - name: format-check
       run: pnpm format:check
@@ -17,5 +16,7 @@ pre-push:
       run: pnpm lint
     - name: typecheck
       run: pnpm typecheck
+    - name: test
+      run: pnpm test
     - name: build
       run: pnpm build

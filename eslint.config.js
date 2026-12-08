@@ -86,5 +86,11 @@ export default defineConfig([
         },
         rules: perfectionistRules,
     },
+    {
+        files: ["**/*.test.{ts,tsx}", "test/**/*.{ts,tsx}"],
+        rules: {
+            "react-refresh/only-export-components": "off",
+        },
+    },
     prettierConfig,
 ]);
