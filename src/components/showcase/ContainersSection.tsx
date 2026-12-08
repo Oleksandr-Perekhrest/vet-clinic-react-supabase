@@ -1,10 +1,21 @@
 // outsource dependencies
+import { useState } from "react";
 import { CalendarDays } from "lucide-react";
 
 // local dependencies
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ModeProvider } from "@/components/ui/mode";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsList, TabsContent, TabsTrigger } from "@/components/ui/tabs";
+import {
+    Table,
+    TableRow,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+} from "@/components/ui/table";
 import {
     Card,
     CardTitle,
@@ -14,7 +25,72 @@ import {
     CardDescription,
 } from "@/components/ui/card";
 
+const VISITS = [
+    {
+        time: "10:00",
+        pet: "Biscuit",
+        species: "Cat",
+        owner: "Sam",
+        doctor: "Dr. Moss",
+        status: "Completed" as const,
+        badge: "success" as const,
+        selected: false,
+    },
+    {
+        time: "10:30",
+        pet: "Luna",
+        species: "Dog",
+        owner: "Sam",
+        doctor: "Dr. Max",
+        status: "In progress" as const,
+        badge: "info" as const,
+        selected: true,
+    },
+    {
+        time: "11:00",
+        pet: "Pickles",
+        species: "Raccoon",
+        owner: "Ana",
+        doctor: "Dr. Moss",
+        status: "Waiting" as const,
+        badge: "neutral" as const,
+        selected: false,
+    },
+    {
+        time: "11:30",
+        pet: "Bubbles",
+        species: "Fish",
+        owner: "Ben",
+        doctor: "Dr. Max",
+        status: "Next" as const,
+        badge: "attention" as const,
+        selected: false,
+    },
+    {
+        time: "12:00",
+        pet: "Noodle",
+        species: "Snake",
+        owner: "Ana",
+        doctor: "Dr. Lee",
+        status: "Cancelled" as const,
+        badge: "danger" as const,
+        selected: false,
+    },
+] satisfies {
+    time: string;
+    pet: string;
+    species: string;
+    owner: string;
+    doctor: string;
+    status: string;
+    badge: "success" | "info" | "neutral" | "attention" | "danger";
+    selected: boolean;
+}[];
+
 export function ContainersSection() {
+    const [tableLoading, setTableLoading] = useState(false);
+    const [tableEmpty, setTableEmpty] = useState(false);
+
     return (
         <section
             id="containers"
@@ -250,6 +326,123 @@ export function ContainersSection() {
                             </p>
                         </TabsContent>
                     </Tabs>
+                </ModeProvider>
+            </div>
+
+            {/* ── Table ─────────────────────────────────── */}
+            <div className="mt-14">
+                <h3 className="font-display text-title text-ink">Table</h3>
+                <p className="mt-1 text-caption text-ink-muted">
+                    Work mode only
+                </p>
+
+                <ModeProvider mode="work" className="mt-4">
+                    <div className="mb-4 flex items-center gap-3">
+                        <span className="text-body-strong text-ink">
+                            Today's visits
+                        </span>
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => setTableLoading((v) => !v)}
+                        >
+                            {tableLoading ? "Hide loading" : "Show loading"}
+                        </Button>
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => setTableEmpty((v) => !v)}
+                        >
+                            {tableEmpty ? "Hide empty" : "Show empty"}
+                        </Button>
+                    </div>
+
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>Time</TableHead>
+                                <TableHead>Pet</TableHead>
+                                <TableHead>Owner</TableHead>
+                                <TableHead>Doctor</TableHead>
+                                <TableHead>Status</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {tableLoading ? (
+                                <>
+                                    {Array.from({ length: 3 }).map((_, i) => (
+                                        <TableRow key={i}>
+                                            <TableCell>
+                                                <Skeleton className="h-5 w-12" />
+                                            </TableCell>
+                                            <TableCell>
+                                                <div className="flex items-center gap-2">
+                                                    <Skeleton className="size-8 shrink-0 rounded-full" />
+                                                    <div className="space-y-1.5">
+                                                        <Skeleton className="h-4 w-20" />
+                                                        <Skeleton className="h-3 w-14" />
+                                                    </div>
+                                                </div>
+                                            </TableCell>
+                                            <TableCell>
+                                                <Skeleton className="h-4 w-10" />
+                                            </TableCell>
+                                            <TableCell>
+                                                <Skeleton className="h-4 w-16" />
+                                            </TableCell>
+                                            <TableCell>
+                                                <Skeleton className="h-5 w-20 rounded-pill" />
+                                            </TableCell>
+                                        </TableRow>
+                                    ))}
+                                </>
+                            ) : tableEmpty ? (
+                                <TableRow>
+                                    <TableCell
+                                        colSpan={5}
+                                        className="bg-surface-sunken text-center text-ink-muted"
+                                    >
+                                        No visits today
+                                    </TableCell>
+                                </TableRow>
+                            ) : (
+                                <>
+                                    {VISITS.map((v) => (
+                                        <TableRow
+                                            key={v.pet}
+                                            data-selected={
+                                                v.selected ? "" : undefined
+                                            }
+                                        >
+                                            <TableCell>{v.time}</TableCell>
+                                            <TableCell>
+                                                <div className="flex items-center gap-2">
+                                                    <div className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border-calm border-ink bg-sky text-caption font-bold">
+                                                        {v.pet[0]}
+                                                    </div>
+                                                    <div>
+                                                        <div className="text-body-strong">
+                                                            {v.pet}
+                                                        </div>
+                                                        <div className="text-caption text-ink-muted">
+                                                            {v.species}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </TableCell>
+                                            <TableCell>{v.owner}</TableCell>
+                                            <TableCell>{v.doctor}</TableCell>
+                                            <TableCell>
+                                                <Badge variant={v.badge}>
+                                                    {v.status}
+                                                </Badge>
+                                            </TableCell>
+                                        </TableRow>
+                                    ))}
+                                </>
+                            )}
+                        </TableBody>
+                    </Table>
                 </ModeProvider>
             </div>
         </section>
