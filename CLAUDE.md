@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 **Current:** Vite 8, React 19, TypeScript 6 (pinned to `~6.0` — `typescript-eslint` does not support TS 7 yet; do not upgrade), TanStack Router 1.170.46 (file-based, `src/routes/`), TanStack Query 5.108.4.
 
 **Planned — not installed; do not add unless the task asks:**
-Tailwind CSS + shadcn/ui + Motion, React Hook Form + Zod, Supabase (Postgres, Auth, RLS, Realtime, Edge Functions), Vitest + Testing Library, Playwright, pgTAP.
+Tailwind CSS + shadcn/ui + Motion, React Hook Form + Zod, Supabase (Postgres, Auth, RLS, Realtime, Edge Functions), Vitest + Testing Library, pgTAP.
 
 ## Environment
 
@@ -25,7 +25,8 @@ pnpm build          # tsc -b then bundle
 pnpm lint           # ESLint
 pnpm typecheck      # tsc type-check only
 pnpm test           # Vitest unit tests
-pnpm test:e2e       # Playwright
+pnpm test:e2e                   # Playwright (all)
+pnpm test:e2e e2e/smoke.spec.ts # one file — no "--" before the path
 pnpm format         # Prettier write
 pnpm format:check   # Prettier check (no write)
 ```
