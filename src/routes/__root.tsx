@@ -8,12 +8,16 @@ import {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     {
-        component: () => <Outlet />,
-        notFoundComponent: () => (
-            <>
-                <h1>Page not found</h1>
-                <Link to="/">Go home</Link>
-            </>
-        ),
+        component: function RootLayout() {
+            return <Outlet />;
+        },
+        notFoundComponent: function NotFound() {
+            return (
+                <>
+                    <h1>Page not found</h1>
+                    <Link to="/">Go home</Link>
+                </>
+            );
+        },
     },
 );
