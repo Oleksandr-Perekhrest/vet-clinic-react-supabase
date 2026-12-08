@@ -1,10 +1,13 @@
 // outsource dependencies
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import "@fontsource-variable/nunito";
+import "@fontsource-variable/fredoka";
 import { RouterProvider } from "@tanstack/react-router";
 import { QueryClientProvider } from "@tanstack/react-query";
 
 // local dependencies
+import "./index.css";
 import { createAppRouter } from "./router";
 import { createQueryClient } from "./lib/queryClient";
 

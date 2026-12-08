@@ -1,0 +1,124 @@
+/* Values come from the Pawspital design system (tokens.json) — change there first. */
+
+@theme {
+    /* ── Reset default palette ── */
+    --color-*: initial;
+
+    /* ── Colors ── */
+    --color-white: #ffffff;
+    --color-transparent: transparent;
+    --color-canvas: #fff7e8;
+    --color-surface: #ffffff;
+    --color-surface-sunken: #fff0d6;
+    --color-ink: #1f2335;
+    --color-ink-muted: #5b5f73;
+    --color-line-calm: #8c8676;
+    --color-line-hairline: #e8e2d2;
+    --color-coral: #ff6b57;
+    --color-coral-hover: #ff8574;
+    --color-coral-tint: #ffe1dc;
+    --color-mint: #3dd6b0;
+    --color-mint-deep: #1a7f5a;
+    --color-mint-tint: #d5f7ee;
+    --color-sunny: #ffd23f;
+    --color-sunny-tint: #fff3c4;
+    --color-sky: #5ab8ff;
+    --color-sky-tint: #dcefff;
+    --color-berry: #c2185b;
+    --color-berry-tint: #fbdde8;
+    --color-focus-ring: var(--color-ink);
+    --color-pet-tan: #f2b279;
+    --color-pet-brown: #c97b4a;
+    --color-pet-grey: #b8bccb;
+    --color-pet-cream: #fff1dc;
+
+    /* ── Fonts ── */
+    --font-display:
+        "Fredoka Variable", "Nunito Variable", system-ui, sans-serif;
+    --font-body: "Nunito Variable", system-ui, sans-serif;
+
+    /* ── Text styles ── */
+    /* display-xl, display-l, heading, title pair with font-display */
+    --text-display-xl: 56px;
+    --text-display-xl--line-height: 60px;
+    --text-display-xl--font-weight: 700;
+
+    --text-display-l: 40px;
+    --text-display-l--line-height: 44px;
+    --text-display-l--font-weight: 600;
+
+    --text-heading: 28px;
+    --text-heading--line-height: 34px;
+    --text-heading--font-weight: 600;
+
+    --text-title: 20px;
+    --text-title--line-height: 26px;
+    --text-title--font-weight: 600;
+
+    --text-body-l: 17px;
+    --text-body-l--line-height: 26px;
+    --text-body-l--font-weight: 400;
+
+    --text-body: 15px;
+    --text-body--line-height: 22px;
+    --text-body--font-weight: 400;
+
+    --text-body-strong: 15px;
+    --text-body-strong--line-height: 22px;
+    --text-body-strong--font-weight: 700;
+
+    /* uppercase applied in components, not in this token */
+    --text-label: 13px;
+    --text-label--line-height: 18px;
+    --text-label--font-weight: 800;
+    --text-label--letter-spacing: 0.08em;
+
+    --text-caption: 13px;
+    --text-caption--line-height: 18px;
+    --text-caption--font-weight: 600;
+
+    /* ── Radius ── */
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+    --radius-pill: 999px;
+
+    /* ── Shadows (toy style: solid offset, no blur) ── */
+    --shadow-toy-sm: 3px 3px 0 var(--color-ink);
+    --shadow-toy: 4px 4px 0 var(--color-ink);
+    --shadow-toy-lg: 6px 6px 0 var(--color-ink);
+    --shadow-pressed: 1px 1px 0 var(--color-ink);
+    --shadow-calm: 0 2px 0 var(--color-line-hairline);
+}
+
+/* ── Custom border-width utilities ── */
+@utility border-bold {
+    border-width: 2.5px;
+}
+
+@utility border-calm {
+    border-width: 1.5px;
+}
+
+/* ── Tabular numbers utility ── */
+@utility tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ── Base layer ── */
+@layer base {
+    body {
+        font-family: var(--font-body);
+        color: var(--color-ink);
+        background-color: var(--color-canvas);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-display);
+    }
+}

@@ -21,6 +21,8 @@
     "db:reset": "supabase db reset"
   },
   "dependencies": {
+    "@fontsource-variable/fredoka": "^5.3.1",
+    "@fontsource-variable/nunito": "^5.3.1",
     "@tanstack/react-query": "5.108.4",
     "@tanstack/react-router": "1.170.46",
     "react": "^19.3.1",
@@ -29,6 +31,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@playwright/test": "1.65.1",
+    "@tailwindcss/vite": "^4.3.5",
     "@tanstack/router-plugin": "1.169.0",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "8.0.0",
@@ -48,6 +51,7 @@
     "lefthook": "2.2.2",
     "prettier": "3.10.1",
     "supabase": "3.3.0",
+    "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.73.0",
     "vite": "^8.4.0",
