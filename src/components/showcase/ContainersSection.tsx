@@ -32,20 +32,20 @@ export function ContainersSection() {
             <div className="mt-10">
                 <h3 className="font-display text-title text-ink">Cards</h3>
 
-                <p className="mt-1 text-body text-ink-muted">Play mode</p>
+                <p className="mt-4 text-body text-ink-muted">Play mode</p>
+                <p className="mt-1 text-caption text-ink-muted">
+                    Second card is clickable — hover, press or Tab to it
+                </p>
                 <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-3">
                     {/* Plain */}
                     <Card>
                         <CardHeader>
                             <CardTitle>Biscuit · Cat</CardTitle>
-                            <CardDescription>
-                                Maine Coon, 3 years old
-                            </CardDescription>
                         </CardHeader>
                         <CardContent>
                             <p className="flex items-center gap-2 text-body text-ink-muted">
                                 <CalendarDays className="size-4 shrink-0" />
-                                Next visit: 10 Jan 2027
+                                Next visit: Tue 10:30 with Dr. Moss
                             </p>
                         </CardContent>
                         <CardFooter>
@@ -55,39 +55,32 @@ export function ContainersSection() {
                         </CardFooter>
                     </Card>
 
-                    {/* Clickable */}
-                    <Card interactive>
-                        <CardHeader>
-                            <CardTitle>Pepper · Dog</CardTitle>
-                            <CardDescription>
-                                Labrador, 2 years old
-                            </CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <p className="flex items-center gap-2 text-body text-ink-muted">
-                                <CalendarDays className="size-4 shrink-0" />
-                                Next visit: —
-                            </p>
-                        </CardContent>
-                        <CardFooter>
-                            <span className="text-caption text-ink-muted">
-                                Hover / press / tab me
-                            </span>
-                        </CardFooter>
+                    {/* Clickable — Card merges onto the <button>; Slot provides focus + activation */}
+                    <Card asChild>
+                        <button type="button">
+                            <CardHeader>
+                                <CardTitle>Luna · Dog</CardTitle>
+                            </CardHeader>
+                            <CardContent>
+                                <p className="text-body text-ink-muted">
+                                    No upcoming visits
+                                </p>
+                                <p className="mt-1 text-caption text-ink-muted">
+                                    Last visit: Tue 10:30 · 4 min
+                                </p>
+                            </CardContent>
+                        </button>
                     </Card>
 
                     {/* Selected */}
                     <Card selected>
                         <CardHeader>
-                            <CardTitle>Mochi · Rabbit</CardTitle>
-                            <CardDescription>
-                                Holland Lop, 1 year old
-                            </CardDescription>
+                            <CardTitle>Pickles · Raccoon</CardTitle>
                         </CardHeader>
                         <CardContent>
                             <p className="flex items-center gap-2 text-body text-ink-muted">
                                 <CalendarDays className="size-4 shrink-0" />
-                                Next visit: 15 Jan 2027
+                                Next visit: Tue 10:30 with Dr. Moss
                             </p>
                         </CardContent>
                         <CardFooter>
@@ -101,20 +94,20 @@ export function ContainersSection() {
                 <p className="mt-10 text-body text-ink-muted">
                     Work mode (ModeProvider)
                 </p>
+                <p className="mt-1 text-caption text-ink-muted">
+                    Second card is clickable — hover, press or Tab to it
+                </p>
                 <ModeProvider mode="work" className="mt-4">
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                         {/* Plain */}
                         <Card>
                             <CardHeader>
                                 <CardTitle>Biscuit · Cat</CardTitle>
-                                <CardDescription>
-                                    Maine Coon, 3 years old
-                                </CardDescription>
                             </CardHeader>
                             <CardContent>
                                 <p className="flex items-center gap-2 text-body text-ink-muted">
                                     <CalendarDays className="size-4 shrink-0" />
-                                    Next visit: 10 Jan 2027
+                                    Next visit: Tue 10:30 with Dr. Moss
                                 </p>
                             </CardContent>
                             <CardFooter>
@@ -125,38 +118,31 @@ export function ContainersSection() {
                         </Card>
 
                         {/* Clickable */}
-                        <Card interactive>
-                            <CardHeader>
-                                <CardTitle>Pepper · Dog</CardTitle>
-                                <CardDescription>
-                                    Labrador, 2 years old
-                                </CardDescription>
-                            </CardHeader>
-                            <CardContent>
-                                <p className="flex items-center gap-2 text-body text-ink-muted">
-                                    <CalendarDays className="size-4 shrink-0" />
-                                    Next visit: —
-                                </p>
-                            </CardContent>
-                            <CardFooter>
-                                <span className="text-caption text-ink-muted">
-                                    Hover / press / tab me
-                                </span>
-                            </CardFooter>
+                        <Card asChild>
+                            <button type="button">
+                                <CardHeader>
+                                    <CardTitle>Luna · Dog</CardTitle>
+                                </CardHeader>
+                                <CardContent>
+                                    <p className="text-body text-ink-muted">
+                                        No upcoming visits
+                                    </p>
+                                    <p className="mt-1 text-caption text-ink-muted">
+                                        Last visit: Tue 10:30 · 4 min
+                                    </p>
+                                </CardContent>
+                            </button>
                         </Card>
 
                         {/* Selected */}
                         <Card selected>
                             <CardHeader>
-                                <CardTitle>Mochi · Rabbit</CardTitle>
-                                <CardDescription>
-                                    Holland Lop, 1 year old
-                                </CardDescription>
+                                <CardTitle>Pickles · Raccoon</CardTitle>
                             </CardHeader>
                             <CardContent>
                                 <p className="flex items-center gap-2 text-body text-ink-muted">
                                     <CalendarDays className="size-4 shrink-0" />
-                                    Next visit: 15 Jan 2027
+                                    Next visit: Tue 10:30 with Dr. Moss
                                 </p>
                             </CardContent>
                             <CardFooter>
@@ -171,12 +157,12 @@ export function ContainersSection() {
                             <CardHeader>
                                 <CardTitle>Next patient</CardTitle>
                                 <CardDescription>
-                                    Biscuit · Cat · Exam Room 2
+                                    Bubbles · Fish
                                 </CardDescription>
                             </CardHeader>
                             <CardContent>
                                 <p className="text-body text-ink-muted">
-                                    Scheduled 09:30 · Annual check-up
+                                    Room 2 · Tue 10:30
                                 </p>
                             </CardContent>
                             <CardFooter>
