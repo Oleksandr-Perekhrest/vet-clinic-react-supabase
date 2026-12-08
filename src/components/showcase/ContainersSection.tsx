@@ -1,4 +1,5 @@
 // outsource dependencies
+import { toast } from "sonner";
 import { useState } from "react";
 import { CalendarDays } from "lucide-react";
 
@@ -24,6 +25,26 @@ import {
     CardContent,
     CardDescription,
 } from "@/components/ui/card";
+import {
+    Dialog,
+    DialogTitle,
+    DialogFooter,
+    DialogHeader,
+    DialogContent,
+    DialogTrigger,
+    DialogDescription,
+} from "@/components/ui/dialog";
+import {
+    AlertDialog,
+    AlertDialogTitle,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogContent,
+    AlertDialogTrigger,
+    AlertDialogDescription,
+} from "@/components/ui/alert-dialog";
 
 const VISITS = [
     {
@@ -90,6 +111,8 @@ const VISITS = [
 export function ContainersSection() {
     const [tableLoading, setTableLoading] = useState(false);
     const [tableEmpty, setTableEmpty] = useState(false);
+    const [bookOpen, setBookOpen] = useState(false);
+    const [removeOpen, setRemoveOpen] = useState(false);
 
     return (
         <section
@@ -378,7 +401,7 @@ export function ContainersSection() {
                                             <TableCell>
                                                 <div className="flex items-center gap-2">
                                                     <Skeleton className="size-8 shrink-0 rounded-full" />
-                                                    <div className="space-y-1.5">
+                                                    <div className="flex min-h-10 flex-col justify-center space-y-1.5">
                                                         <Skeleton className="h-4 w-20" />
                                                         <Skeleton className="h-3 w-14" />
                                                     </div>
@@ -444,6 +467,109 @@ export function ContainersSection() {
                         </TableBody>
                     </Table>
                 </ModeProvider>
+            </div>
+
+            {/* ── Dialogs & toasts ──────────────────────── */}
+            <div className="mt-14">
+                <h3 className="font-display text-title text-ink">
+                    Dialogs & toasts
+                </h3>
+
+                <p className="mt-4 text-body text-ink-muted">Play mode</p>
+                <div className="mt-4 flex flex-wrap gap-3">
+                    <Dialog open={bookOpen} onOpenChange={setBookOpen}>
+                        <DialogTrigger asChild>
+                            <Button variant="primary">Book a visit</Button>
+                        </DialogTrigger>
+                        <DialogContent>
+                            <DialogHeader>
+                                <DialogTitle>Book a visit</DialogTitle>
+                                <DialogDescription>
+                                    Biscuit · Tue 10:30 with Dr. Moss
+                                </DialogDescription>
+                            </DialogHeader>
+                            <DialogFooter>
+                                <Button
+                                    variant="secondary"
+                                    onClick={() => setBookOpen(false)}
+                                >
+                                    Cancel
+                                </Button>
+                                <Button
+                                    variant="confirm"
+                                    onClick={() => {
+                                        setBookOpen(false);
+                                        toast.success(
+                                            "Visit booked for Biscuit",
+                                        );
+                                    }}
+                                >
+                                    Confirm
+                                </Button>
+                            </DialogFooter>
+                        </DialogContent>
+                    </Dialog>
+                </div>
+
+                <p className="mt-10 text-body text-ink-muted">
+                    Work mode (ModeProvider)
+                </p>
+                <ModeProvider mode="work" className="mt-4">
+                    <AlertDialog open={removeOpen} onOpenChange={setRemoveOpen}>
+                        <AlertDialogTrigger asChild>
+                            <Button variant="danger">Remove Dr. Lee</Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                            <AlertDialogHeader>
+                                <AlertDialogTitle>
+                                    Remove Dr. Lee?
+                                </AlertDialogTitle>
+                                <AlertDialogDescription>
+                                    Their 3 upcoming visits will move to other
+                                    doctors.
+                                </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                <AlertDialogAction
+                                    onClick={() => {
+                                        toast.info(
+                                            "Dr. Lee removed · 3 visits reassigned",
+                                        );
+                                    }}
+                                >
+                                    Remove
+                                </AlertDialogAction>
+                            </AlertDialogFooter>
+                        </AlertDialogContent>
+                    </AlertDialog>
+                </ModeProvider>
+
+                <p className="mt-10 text-body text-ink-muted">Toast types</p>
+                <div className="mt-4 flex flex-wrap gap-3">
+                    <Button
+                        variant="secondary"
+                        onClick={() => toast.success("Visit booked")}
+                    >
+                        Visit booked
+                    </Button>
+                    <Button
+                        variant="secondary"
+                        onClick={() => toast.info("Queue is closed")}
+                    >
+                        Queue is closed
+                    </Button>
+                    <Button
+                        variant="secondary"
+                        onClick={() =>
+                            toast.error(
+                                "Couldn't book this slot — it was just taken",
+                            )
+                        }
+                    >
+                        Couldn&apos;t book this slot
+                    </Button>
+                </div>
             </div>
         </section>
     );

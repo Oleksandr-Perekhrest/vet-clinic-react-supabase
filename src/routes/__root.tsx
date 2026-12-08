@@ -6,10 +6,18 @@ import {
     createRootRouteWithContext,
 } from "@tanstack/react-router";
 
+// local dependencies
+import { Toaster } from "@/components/ui/sonner";
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     {
         component: function RootLayout() {
-            return <Outlet />;
+            return (
+                <>
+                    <Outlet />
+                    <Toaster />
+                </>
+            );
         },
         notFoundComponent: function NotFound() {
             return (
