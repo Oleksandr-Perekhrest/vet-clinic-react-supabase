@@ -20,8 +20,9 @@ const buttonVariants = cva(
         "disabled:not-data-[loading]:shadow-none",
         "disabled:not-data-[loading]:cursor-not-allowed",
         // aria-disabled for asChild elements (e.g. <a>)
-        "aria-disabled:opacity-45",
+        "aria-disabled:not-data-[loading]:opacity-45",
         "aria-disabled:not-data-[loading]:shadow-none",
+        "aria-disabled:not-data-[loading]:cursor-not-allowed",
         "aria-disabled:pointer-events-none",
         // loading
         "data-[loading]:cursor-wait",
