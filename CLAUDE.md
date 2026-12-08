@@ -69,7 +69,7 @@ Always import `cn` from `@/lib/utils` — never from the `cn` package directly. 
 
 No dark mode: `@custom-variant dark` is not defined; `dark:` classes in shadcn components simply have no effect.
 
-**Play / Work modes:** Play is the default; no attribute needed. A container opts into Work style with `data-mode="work"` on itself or any ancestor. The `work:` Tailwind variant (defined in `src/styles/theme.css`) applies `work:*` classes when the element or any of its ancestors carries `data-mode="work"`. Note: Radix portals (e.g. `SelectContent`) render outside the DOM tree and do not inherit the ancestor's `data-mode`.
+**Play / Work modes:** Play is the default; no attribute needed. Use `<ModeProvider mode="work">` (from `@/components/ui/mode`) instead of a raw `data-mode` attribute; it renders `<div data-mode={mode}>` and exposes `useMode()` to descendants via context. The `work:` Tailwind variant (defined in `src/styles/theme.css`) applies `work:*` classes when the element or any ancestor carries `data-mode="work"`. Radix portals (e.g. `SelectContent`) render outside the DOM tree and do not inherit the ancestor's `data-mode`; every portaled UI component must call `useMode()` and set `data-mode={mode}` on its portal root to restore the variant inside the portal.
 
 ## Testing
 

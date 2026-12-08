@@ -7,6 +7,7 @@ import { useForm, Controller } from "react-hook-form";
 // local dependencies
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { ModeProvider } from "@/components/ui/mode";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import {
     Select,
@@ -47,7 +48,7 @@ function PetForm() {
                 setSubmitted(true);
                 reset();
             })}
-            className="flex w-full max-w-xs flex-col gap-4"
+            className="flex w-full flex-col gap-4"
         >
             {submitted && (
                 <p className="text-body text-mint-deep">Pet registered!</p>
@@ -114,23 +115,23 @@ export function FormsSection() {
                     Submit with empty fields to see validation errors.
                 </p>
 
-                <div className="mt-6 flex flex-wrap gap-10">
-                    <div className="flex flex-col gap-3">
+                <div className="mt-6 grid max-w-2xl grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2">
+                    <div className="flex flex-col gap-3 rounded-lg p-4">
                         <span className="uppercase text-label text-ink-muted">
                             Play
                         </span>
                         <PetForm />
                     </div>
 
-                    <div
-                        data-mode="work"
-                        className="flex flex-col gap-3 rounded-lg bg-canvas p-6"
+                    <ModeProvider
+                        mode="work"
+                        className="flex flex-col gap-3 rounded-lg bg-surface-sunken p-4"
                     >
                         <span className="uppercase text-label text-ink-muted">
                             Work mode
                         </span>
                         <PetForm />
-                    </div>
+                    </ModeProvider>
                 </div>
             </div>
 
@@ -140,37 +141,55 @@ export function FormsSection() {
                     Input states
                 </h3>
                 <div className="mt-6 flex flex-wrap items-start gap-6">
-                    <Field className="max-w-52">
-                        <FieldLabel htmlFor="state-default">
-                            Pet name
-                        </FieldLabel>
-                        <Input id="state-default" placeholder="e.g. Biscuit" />
-                    </Field>
+                    <div className="flex flex-col gap-2">
+                        <span className="uppercase text-label text-ink-muted">
+                            Default
+                        </span>
+                        <Field className="max-w-52">
+                            <FieldLabel htmlFor="state-default">
+                                Pet name
+                            </FieldLabel>
+                            <Input
+                                id="state-default"
+                                placeholder="e.g. Biscuit"
+                            />
+                        </Field>
+                    </div>
 
-                    <Field className="max-w-52">
-                        <FieldLabel htmlFor="state-disabled">
-                            Pet name
-                        </FieldLabel>
-                        <Input
-                            id="state-disabled"
-                            placeholder="e.g. Biscuit"
-                            disabled
-                        />
-                    </Field>
+                    <div className="flex flex-col gap-2">
+                        <span className="uppercase text-label text-ink-muted">
+                            Disabled
+                        </span>
+                        <Field className="max-w-52">
+                            <FieldLabel htmlFor="state-disabled">
+                                Pet name
+                            </FieldLabel>
+                            <Input
+                                id="state-disabled"
+                                placeholder="e.g. Biscuit"
+                                disabled
+                            />
+                        </Field>
+                    </div>
 
-                    <Field className="max-w-52">
-                        <FieldLabel htmlFor="state-invalid">
-                            Pet name
-                        </FieldLabel>
-                        <Input
-                            id="state-invalid"
-                            placeholder="e.g. Biscuit"
-                            aria-invalid
-                        />
-                        <FieldError>
-                            Name must be at least 2 characters.
-                        </FieldError>
-                    </Field>
+                    <div className="flex flex-col gap-2">
+                        <span className="uppercase text-label text-ink-muted">
+                            Invalid
+                        </span>
+                        <Field className="max-w-52">
+                            <FieldLabel htmlFor="state-invalid">
+                                Pet name
+                            </FieldLabel>
+                            <Input
+                                id="state-invalid"
+                                placeholder="e.g. Biscuit"
+                                aria-invalid
+                            />
+                            <FieldError>
+                                Name must be at least 2 characters.
+                            </FieldError>
+                        </Field>
+                    </div>
                 </div>
             </div>
         </section>

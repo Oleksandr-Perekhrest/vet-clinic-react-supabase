@@ -5,6 +5,7 @@ import { Check, ChevronUp, ChevronDown } from "lucide-react";
 
 // local dependencies
 import { cn } from "@/lib/utils";
+import { useMode } from "@/components/ui/mode";
 
 function Select({
     ...props
@@ -68,10 +69,12 @@ function SelectContent({
     position = "item-aligned",
     ...props
 }: React.ComponentProps<typeof SelectPrimitive.Content>) {
+    const mode = useMode();
     return (
         <SelectPrimitive.Portal>
             <SelectPrimitive.Content
                 data-slot="select-content"
+                data-mode={mode}
                 position={position}
                 className={cn(
                     "relative z-50 max-h-(--radix-select-content-available-height) min-w-36 origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-surface border-bold border-ink shadow-toy",
