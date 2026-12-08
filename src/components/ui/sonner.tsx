@@ -12,17 +12,14 @@ function Toaster({ ...props }: ToasterProps) {
                     // Full layout — sonner no longer provides it when unstyled
                     toast: [
                         "flex items-start gap-3 w-[356px] p-4",
-                        "bg-surface border-bold border-ink rounded-lg shadow-toy",
+                        "bg-surface data-[type=success]:bg-mint-tint data-[type=info]:bg-sky-tint data-[type=error]:bg-berry-tint",
+                        "border-bold border-ink rounded-lg shadow-toy",
                         "text-body text-ink",
                         // Let the content area fill the remaining horizontal space
                         "[&_[data-content]]:flex-1",
                     ].join(" "),
                     title: "text-body-strong",
                     description: "text-body text-ink-muted",
-                    // Per-type background overrides
-                    success: "bg-mint-tint",
-                    info: "bg-sky-tint",
-                    error: "bg-berry-tint",
                     // Pre-styled for future use; mirrors Button size="sm"
                     actionButton:
                         "h-9 px-3 text-[15px] font-display font-semibold rounded-md border-bold border-ink bg-coral text-ink shadow-toy",
