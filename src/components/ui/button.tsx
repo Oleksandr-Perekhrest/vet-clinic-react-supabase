@@ -15,8 +15,16 @@ const buttonVariants = cva(
         "transition-[transform,box-shadow,background-color,filter] duration-[120ms] ease-out",
         "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring",
         "focus-visible:ring-offset-[3px] focus-visible:ring-offset-canvas",
-        "disabled:opacity-45 disabled:shadow-none disabled:cursor-not-allowed",
-        "data-[loading]:opacity-100 data-[loading]:cursor-wait",
+        // native <button> disabled (not loading)
+        "disabled:not-data-[loading]:opacity-45",
+        "disabled:not-data-[loading]:shadow-none",
+        "disabled:not-data-[loading]:cursor-not-allowed",
+        // aria-disabled for asChild elements (e.g. <a>)
+        "aria-disabled:opacity-45",
+        "aria-disabled:not-data-[loading]:shadow-none",
+        "aria-disabled:pointer-events-none",
+        // loading
+        "data-[loading]:cursor-wait",
         // reveal spinner, hide other icons
         "data-[loading]:[&>[data-spinner]]:block",
         "data-[loading]:[&>svg:not([data-spinner])]:hidden",
@@ -34,27 +42,27 @@ const buttonVariants = cva(
             variant: {
                 primary: [
                     "[--btn-fg:var(--color-ink)] bg-coral",
-                    "enabled:hover:bg-coral-hover enabled:hover:-translate-x-px enabled:hover:-translate-y-px",
-                    "enabled:active:translate-x-[3px] enabled:active:translate-y-[3px] enabled:active:shadow-pressed",
+                    "interactive:hover:bg-coral-hover interactive:hover:-translate-x-px interactive:hover:-translate-y-px",
+                    "interactive:active:translate-x-[3px] interactive:active:translate-y-[3px] interactive:active:shadow-pressed",
                 ],
                 secondary: [
                     "[--btn-fg:var(--color-ink)] bg-surface",
-                    "enabled:hover:bg-surface-sunken enabled:hover:-translate-x-px enabled:hover:-translate-y-px",
-                    "enabled:active:translate-x-[3px] enabled:active:translate-y-[3px] enabled:active:shadow-pressed",
+                    "interactive:hover:bg-surface-sunken interactive:hover:-translate-x-px interactive:hover:-translate-y-px",
+                    "interactive:active:translate-x-[3px] interactive:active:translate-y-[3px] interactive:active:shadow-pressed",
                 ],
                 confirm: [
                     "[--btn-fg:var(--color-ink)] bg-mint",
-                    "enabled:hover:brightness-105 enabled:hover:-translate-x-px enabled:hover:-translate-y-px",
-                    "enabled:active:translate-x-[3px] enabled:active:translate-y-[3px] enabled:active:shadow-pressed",
+                    "interactive:hover:brightness-105 interactive:hover:-translate-x-px interactive:hover:-translate-y-px",
+                    "interactive:active:translate-x-[3px] interactive:active:translate-y-[3px] interactive:active:shadow-pressed",
                 ],
                 danger: [
                     "[--btn-fg:var(--color-white)] bg-berry",
-                    "enabled:hover:brightness-110 enabled:hover:-translate-x-px enabled:hover:-translate-y-px",
-                    "enabled:active:translate-x-[3px] enabled:active:translate-y-[3px] enabled:active:shadow-pressed",
+                    "interactive:hover:brightness-110 interactive:hover:-translate-x-px interactive:hover:-translate-y-px",
+                    "interactive:active:translate-x-[3px] interactive:active:translate-y-[3px] interactive:active:shadow-pressed",
                 ],
                 ghost: [
                     "[--btn-fg:var(--color-ink)] bg-transparent border-transparent shadow-none",
-                    "enabled:hover:bg-surface-sunken",
+                    "interactive:hover:bg-surface-sunken",
                 ],
             },
             size: {
@@ -86,6 +94,7 @@ function Button({
         loading?: boolean;
     }) {
     const Comp = asChild ? Slot.Root : "button";
+    const isDisabled = disabled || loading;
 
     if (
         import.meta.env.DEV &&
@@ -102,7 +111,9 @@ function Button({
         <Comp
             data-slot="button"
             data-loading={loading || undefined}
-            disabled={disabled || loading}
+            // native disabled only for <button>; asChild elements use aria-disabled
+            disabled={(!asChild && isDisabled) || undefined}
+            aria-disabled={(asChild && isDisabled) || undefined}
             aria-busy={loading || undefined}
             className={cn(buttonVariants({ variant, size }), className)}
             {...props}
@@ -118,8 +129,7 @@ function Button({
             {/*
              * Slot.Slottable marks children as the target for Slot.Root prop-merging.
              * When asChild is false (plain <button>), Slottable is a passthrough noop.
-             * This keeps the spinner as a sibling outside the slotted element so that
-             * Slot.Root can merge button props onto a single React element.
+             * The spinner stays outside Slottable so Slot.Root merges onto a single element.
              */}
             <Slot.Slottable>{children}</Slot.Slottable>
         </Comp>

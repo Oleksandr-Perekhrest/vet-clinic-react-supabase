@@ -113,6 +113,9 @@
     --shadow-calm: 0 2px 0 var(--color-line-hairline);
 }
 
+/* ── Custom variants ── */
+@custom-variant interactive (&:not(:disabled, [aria-disabled="true"], [data-loading]));
+
 /* ── Custom border-width utilities ── */
 @utility border-bold {
     border-width: 2.5px;

@@ -108,6 +108,9 @@ export function ControlsSection() {
                         <Button variant="secondary" asChild>
                             <a href="#">Open docs</a>
                         </Button>
+                        <Button variant="secondary" asChild loading>
+                            <a href="#">Open docs</a>
+                        </Button>
                     </div>
                     <p className="mt-4 text-caption text-ink-muted">
                         Tab through to see focus rings, press to see the toy

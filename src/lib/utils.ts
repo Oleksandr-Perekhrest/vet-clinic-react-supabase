@@ -23,6 +23,9 @@ export const cn = createCn({
             ],
             "border-w": [{ border: ["bold", "calm"] }],
             rounded: [{ rounded: ["pill"] }],
+            shadow: [
+                { shadow: ["toy-sm", "toy", "toy-lg", "pressed", "calm"] },
+            ],
         },
     },
 });
