@@ -88,6 +88,10 @@ export function ControlsSection() {
                             Book a visit
                         </Button>
                         <Button variant="primary" loading>
+                            <CalendarPlus />
+                            Book a visit
+                        </Button>
+                        <Button variant="primary" loading>
                             Book a visit
                         </Button>
                         <Button variant="primary">
@@ -100,6 +104,9 @@ export function ControlsSection() {
                             aria-label="Add pet"
                         >
                             <Plus />
+                        </Button>
+                        <Button variant="secondary" asChild>
+                            <a href="#">Open docs</a>
                         </Button>
                     </div>
                     <p className="mt-4 text-caption text-ink-muted">
