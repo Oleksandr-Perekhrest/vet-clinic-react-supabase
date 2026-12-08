@@ -69,12 +69,12 @@ export default defineConfig([
         },
         rules: {
             ...perfectionistRules,
+            // Route files export only `Route`; components live as named function expressions inside route options.
             "react-refresh/only-export-components": [
                 "error",
                 {
                     allowConstantExport: true,
                     allowCompoundComponents: true,
-                    allowExportNames: ["Route"],
                 },
             ],
         },
