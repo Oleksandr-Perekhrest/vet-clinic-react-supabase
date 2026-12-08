@@ -29,6 +29,11 @@ pnpm test:e2e                   # Playwright (all)
 pnpm test:e2e e2e/smoke.spec.ts # one file — no "--" before the path
 pnpm format         # Prettier write
 pnpm format:check   # Prettier check (no write)
+
+pnpm db:start       # start local Supabase stack (requires Docker)
+pnpm db:stop        # stop local Supabase stack
+pnpm db:status      # show running services and connection URLs
+pnpm db:reset       # drop and recreate the local DB, run all migrations and seeds
 ```
 
 Before reporting a task done, run in order: `format:check`, `lint`, `typecheck`, `test`, `build`. If a script does not exist yet, skip it and mention that in the report.
@@ -53,6 +58,12 @@ import { formatDate } from "@/lib/utils/formatDate";
 Within each group, lines are sorted by length shortest-first. Side-effect imports go first in the local group (manually — ESLint `perfectionist` enforces length-sort but not side-effect position).
 
 Do not use `eslint-disable` comments, `@ts-ignore`, non-null assertions (`!`), or loosen types to silence errors. Fix the cause using the library's documented approach, or stop and report.
+
+## Supabase (local)
+
+The CLI is a pinned dev dependency (`supabase@3.3.0`). Always run it via `pnpm exec supabase` or the `db:*` scripts — never a global install. The local stack requires Docker to be running. Migrations live in `supabase/migrations/`.
+
+Never run `supabase link`, `supabase db push`, or any command that targets the cloud project — deploys happen only from CI.
 
 ## Architecture rules
 
