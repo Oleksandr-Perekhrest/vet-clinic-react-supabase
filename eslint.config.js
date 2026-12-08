@@ -69,6 +69,18 @@ export default defineConfig([
         },
         rules: {
             ...perfectionistRules,
+            "no-restricted-imports": [
+                "error",
+                {
+                    paths: [
+                        {
+                            name: "cn",
+                            importNames: ["cn"],
+                            message: "Import cn from @/lib/utils instead.",
+                        },
+                    ],
+                },
+            ],
             // Route files export only `Route`; components live as named function expressions inside route options.
             "react-refresh/only-export-components": [
                 "error",

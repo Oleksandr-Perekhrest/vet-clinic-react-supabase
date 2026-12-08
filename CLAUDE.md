@@ -65,6 +65,8 @@ shadcn components live in `src/components/ui/` and are progressively restyled to
 
 Color tokens: our design tokens in `src/styles/theme.css` are the single source of truth. Inside `@theme static`, there is a shadcn alias block that maps shadcn semantic names (`--color-background`, `--color-primary`, etc.) to our token names (`--color-canvas`, `--color-coral`, etc.). **Our own product code always uses the token names directly (e.g. `bg-canvas`, `text-ink`, `border-line-calm`). Only files in `src/components/ui/` may use the shadcn semantic names (e.g. `bg-background`, `text-foreground`, `border-border`).** Never add or change the alias block from outside `src/styles/theme.css`.
 
+Always import `cn` from `@/lib/utils` — never from the `cn` package directly. The local version extends tailwind-merge's class-group map with our custom tokens; importing from `cn` bypasses that and breaks deduplication. An ESLint `no-restricted-imports` rule enforces this.
+
 No dark mode: `@custom-variant dark` is not defined; `dark:` classes in shadcn components simply have no effect.
 
 ## Testing
