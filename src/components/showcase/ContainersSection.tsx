@@ -8,6 +8,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ModeProvider } from "@/components/ui/mode";
 import { Skeleton } from "@/components/ui/skeleton";
+import { PetAvatar } from "@/components/pets/PetAvatar";
+import { type Species, SPECIES_LABELS } from "@/components/pets/species";
 import { Tabs, TabsList, TabsContent, TabsTrigger } from "@/components/ui/tabs";
 import {
     Table,
@@ -50,7 +52,7 @@ const VISITS = [
     {
         time: "10:00",
         pet: "Biscuit",
-        species: "Cat",
+        species: "cat",
         owner: "Sam",
         doctor: "Dr. Moss",
         status: "Completed" as const,
@@ -60,7 +62,7 @@ const VISITS = [
     {
         time: "10:30",
         pet: "Luna",
-        species: "Dog",
+        species: "dog",
         owner: "Sam",
         doctor: "Dr. Max",
         status: "In progress" as const,
@@ -70,7 +72,7 @@ const VISITS = [
     {
         time: "11:00",
         pet: "Pickles",
-        species: "Raccoon",
+        species: "raccoon",
         owner: "Ana",
         doctor: "Dr. Moss",
         status: "Waiting" as const,
@@ -80,7 +82,7 @@ const VISITS = [
     {
         time: "11:30",
         pet: "Bubbles",
-        species: "Fish",
+        species: "fish",
         owner: "Ben",
         doctor: "Dr. Max",
         status: "Next" as const,
@@ -90,7 +92,7 @@ const VISITS = [
     {
         time: "12:00",
         pet: "Noodle",
-        species: "Snake",
+        species: "snake",
         owner: "Ana",
         doctor: "Dr. Lee",
         status: "Cancelled" as const,
@@ -100,7 +102,7 @@ const VISITS = [
 ] satisfies {
     time: string;
     pet: string;
-    species: string;
+    species: Species;
     owner: string;
     doctor: string;
     status: string;
@@ -440,15 +442,21 @@ export function ContainersSection() {
                                             <TableCell>{v.time}</TableCell>
                                             <TableCell>
                                                 <div className="flex items-center gap-2">
-                                                    <div className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border-calm border-ink bg-sky text-caption font-bold">
-                                                        {v.pet[0]}
-                                                    </div>
+                                                    <PetAvatar
+                                                        species={v.species}
+                                                        size={32}
+                                                        decorative
+                                                    />
                                                     <div>
                                                         <div className="text-body-strong">
                                                             {v.pet}
                                                         </div>
                                                         <div className="text-caption text-ink-muted">
-                                                            {v.species}
+                                                            {
+                                                                SPECIES_LABELS[
+                                                                    v.species
+                                                                ]
+                                                            }
                                                         </div>
                                                     </div>
                                                 </div>

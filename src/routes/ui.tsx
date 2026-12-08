@@ -2,6 +2,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 // local dependencies
+import { PetsSection } from "../components/showcase/PetsSection";
 import { FormsSection } from "../components/showcase/FormsSection";
 import { ControlsSection } from "../components/showcase/ControlsSection";
 import { ContainersSection } from "../components/showcase/ContainersSection";
@@ -40,6 +41,12 @@ export const Route = createFileRoute("/ui")({
                         >
                             Containers
                         </a>
+                        <a
+                            href="#pets"
+                            className="text-body text-ink-muted transition-colors hover:text-ink"
+                        >
+                            Pets
+                        </a>
                     </div>
                 </nav>
 
@@ -57,6 +64,7 @@ export const Route = createFileRoute("/ui")({
                         <ControlsSection />
                         <FormsSection />
                         <ContainersSection />
+                        <PetsSection />
                     </div>
                 </div>
             </div>
