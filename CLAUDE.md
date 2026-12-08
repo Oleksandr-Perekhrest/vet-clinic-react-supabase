@@ -69,9 +69,13 @@ Always import `cn` from `@/lib/utils` — never from the `cn` package directly. 
 
 No dark mode: `@custom-variant dark` is not defined; `dark:` classes in shadcn components simply have no effect.
 
+**Play / Work modes:** Play is the default; no attribute needed. A container opts into Work style with `data-mode="work"` on itself or any ancestor. The `work:` Tailwind variant (defined in `src/styles/theme.css`) applies `work:*` classes when the element or any of its ancestors carries `data-mode="work"`. Note: Radix portals (e.g. `SelectContent`) render outside the DOM tree and do not inherit the ancestor's `data-mode`.
+
 ## Testing
 
 Test files inside `src/routes/` must be prefixed with `-` so TanStack Router's `routeFileIgnorePrefix` skips them, e.g. `-ui.test.tsx`.
+
+Write tests only for critical parts: Supabase connection, RLS/RPC via pgTAP, and key business logic (such as the queue simulation and visit redistribution). UI components and the `/ui` showcase get no tests unless they contain real logic. Do not write tests unless the prompt asks for them.
 
 ## Supabase (local)
 

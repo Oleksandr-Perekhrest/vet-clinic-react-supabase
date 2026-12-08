@@ -115,6 +115,7 @@
 
 /* ── Custom variants ── */
 @custom-variant interactive (&:not(:disabled, [aria-disabled="true"], [data-loading]));
+@custom-variant work (&:where([data-mode="work"], [data-mode="work"] *));
 
 /* ── Custom border-width utilities ── */
 @utility border-bold {
