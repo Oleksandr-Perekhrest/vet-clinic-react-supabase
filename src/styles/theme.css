@@ -1,6 +1,7 @@
 /* Values come from the Pawspital design system (tokens.json) — change there first. */
 
-@theme {
+/* static: all tokens always emitted — components and SVG illustrations read them via var() */
+@theme static {
     /* ── Reset default palette ── */
     --color-*: initial;
 

@@ -21,6 +21,7 @@ export interface TextStyleToken {
 export interface RadiusToken {
     name: string;
     value: string;
+    className: string;
 }
 
 export type ShadowBorderToken =
@@ -39,40 +40,53 @@ export const colorGroups: ColorGroup[] = [
             {
                 name: "canvas",
                 cssVar: "--color-canvas",
-                usage: "Page background",
+                usage: "Page background behind every screen",
             },
             {
                 name: "surface",
                 cssVar: "--color-surface",
-                usage: "Card/panel background",
+                usage: "Cards, panels, tables, inputs, dialogs",
             },
             {
                 name: "surface-sunken",
                 cssVar: "--color-surface-sunken",
-                usage: "Recessed areas",
+                usage: "Wells inside cards, empty states, Work selected rows",
             },
-            { name: "ink", cssVar: "--color-ink", usage: "Primary text" },
+            {
+                name: "ink",
+                cssVar: "--color-ink",
+                usage: "All text and headings; Play outlines and shadows",
+            },
             {
                 name: "ink-muted",
                 cssVar: "--color-ink-muted",
-                usage: "Secondary text",
+                usage: "Secondary text: species, times, labels",
             },
             {
                 name: "line-calm",
                 cssVar: "--color-line-calm",
-                usage: "Dividers",
+                usage: "Control borders in Work mode (3:1)",
             },
             {
                 name: "line-hairline",
                 cssVar: "--color-line-hairline",
-                usage: "Subtle borders",
+                usage: "Decorative row dividers only, never a control’s boundary",
+            },
+            {
+                name: "focus-ring",
+                cssVar: "--color-focus-ring",
+                usage: "Keyboard focus ring (alias of ink)",
             },
         ],
     },
     {
         label: "Fills",
         tokens: [
-            { name: "coral", cssVar: "--color-coral", usage: "Primary action" },
+            {
+                name: "coral",
+                cssVar: "--color-coral",
+                usage: "Primary action, ink text on it",
+            },
             {
                 name: "coral-hover",
                 cssVar: "--color-coral-hover",
@@ -81,20 +95,28 @@ export const colorGroups: ColorGroup[] = [
             {
                 name: "mint",
                 cssVar: "--color-mint",
-                usage: "Success / confirm",
+                usage: "Confirm and success, ink text on it",
             },
             {
                 name: "mint-deep",
                 cssVar: "--color-mint-deep",
-                usage: "Success text on tint",
+                usage: "Success text and icons on light backgrounds",
             },
             {
                 name: "sunny",
                 cssVar: "--color-sunny",
-                usage: "Warning / highlight",
+                usage: "Attention and “your turn”, ink text on it",
             },
-            { name: "sky", cssVar: "--color-sky", usage: "Info / link" },
-            { name: "berry", cssVar: "--color-berry", usage: "Danger / alert" },
+            {
+                name: "sky",
+                cssVar: "--color-sky",
+                usage: "Info and calm accents, ink text on it",
+            },
+            {
+                name: "berry",
+                cssVar: "--color-berry",
+                usage: "Danger only, white text on it",
+            },
         ],
     },
     {
@@ -103,27 +125,27 @@ export const colorGroups: ColorGroup[] = [
             {
                 name: "coral-tint",
                 cssVar: "--color-coral-tint",
-                usage: "Coral background",
+                usage: "Notifications, current step",
             },
             {
                 name: "mint-tint",
                 cssVar: "--color-mint-tint",
-                usage: "Mint background",
+                usage: "Success banner",
             },
             {
                 name: "sunny-tint",
                 cssVar: "--color-sunny-tint",
-                usage: "Sunny background",
+                usage: "Highlighted queue row, next-patient card",
             },
             {
                 name: "sky-tint",
                 cssVar: "--color-sky-tint",
-                usage: "Sky background",
+                usage: "Info banner (“Queue is closed”)",
             },
             {
                 name: "berry-tint",
                 cssVar: "--color-berry-tint",
-                usage: "Berry background",
+                usage: "Error banner, invalid field",
             },
         ],
     },
@@ -133,18 +155,22 @@ export const colorGroups: ColorGroup[] = [
             {
                 name: "pet-tan",
                 cssVar: "--color-pet-tan",
-                usage: "Golden / tabby fur",
+                usage: "Pet illustrations — dog fur",
             },
             {
                 name: "pet-brown",
                 cssVar: "--color-pet-brown",
-                usage: "Brown fur",
+                usage: "Pet illustrations — dog ears",
             },
-            { name: "pet-grey", cssVar: "--color-pet-grey", usage: "Grey fur" },
+            {
+                name: "pet-grey",
+                cssVar: "--color-pet-grey",
+                usage: "Pet illustrations — raccoon fur",
+            },
             {
                 name: "pet-cream",
                 cssVar: "--color-pet-cream",
-                usage: "Cream fur",
+                usage: "Pet illustrations — snouts and bellies",
             },
         ],
     },
@@ -226,10 +252,10 @@ export const textStyles: TextStyleToken[] = [
 ];
 
 export const radiusTokens: RadiusToken[] = [
-    { name: "sm", value: "10px" },
-    { name: "md", value: "14px" },
-    { name: "lg", value: "22px" },
-    { name: "pill", value: "999px" },
+    { name: "sm", value: "10px", className: "rounded-sm" },
+    { name: "md", value: "14px", className: "rounded-md" },
+    { name: "lg", value: "22px", className: "rounded-lg" },
+    { name: "pill", value: "999px", className: "rounded-pill" },
 ];
 
 export const shadowBorderTokens: ShadowBorderToken[] = [

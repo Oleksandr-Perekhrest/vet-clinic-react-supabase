@@ -93,10 +93,7 @@ export function FoundationsSection() {
                             className="flex flex-col items-center gap-2"
                         >
                             <div
-                                className="h-16 w-24 bg-surface border-bold border-ink shadow-toy-sm"
-                                style={{
-                                    borderRadius: `var(--radius-${r.name})`,
-                                }}
+                                className={`h-16 w-24 bg-surface border-bold border-ink shadow-toy-sm ${r.className}`}
                             />
                             <p className="text-body-strong">radius-{r.name}</p>
                             <p className="text-caption text-ink-muted">
