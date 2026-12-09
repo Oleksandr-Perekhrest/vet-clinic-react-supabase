@@ -7,6 +7,7 @@ import { FormsSection } from "../components/showcase/FormsSection";
 import { MotionSection } from "../components/showcase/MotionSection";
 import { ControlsSection } from "../components/showcase/ControlsSection";
 import { ContainersSection } from "../components/showcase/ContainersSection";
+import { ClinicPartsSection } from "../components/showcase/ClinicPartsSection";
 import { FoundationsSection } from "../components/showcase/FoundationsSection";
 
 export const Route = createFileRoute("/ui")({
@@ -49,6 +50,12 @@ export const Route = createFileRoute("/ui")({
                             Pets
                         </a>
                         <a
+                            href="#clinic"
+                            className="text-body text-ink-muted transition-colors hover:text-ink"
+                        >
+                            Clinic parts
+                        </a>
+                        <a
                             href="#motion"
                             className="text-body text-ink-muted transition-colors hover:text-ink"
                         >
@@ -72,6 +79,7 @@ export const Route = createFileRoute("/ui")({
                         <FormsSection />
                         <ContainersSection />
                         <PetsSection />
+                        <ClinicPartsSection />
                         <MotionSection />
                     </div>
                 </div>
