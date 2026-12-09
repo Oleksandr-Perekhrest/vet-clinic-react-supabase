@@ -1,6 +1,9 @@
 // outsource dependencies
 import type { SVGProps, CSSProperties } from "react";
 
+// local dependencies
+import { Part } from "./Part";
+
 const partStyle: CSSProperties = {
     transformBox: "fill-box",
     transformOrigin: "center",
@@ -15,7 +18,7 @@ export function Dog({ children, ...props }: SVGProps<SVGSVGElement>) {
     return (
         <svg viewBox="0 0 120 120" {...props}>
             {children}
-            <g data-part="background">
+            <Part part="background">
                 <circle
                     cx="60"
                     cy="60"
@@ -24,8 +27,8 @@ export function Dog({ children, ...props }: SVGProps<SVGSVGElement>) {
                     stroke="var(--color-ink)"
                     strokeWidth="3"
                 />
-            </g>
-            <g data-part="head" style={partStyle}>
+            </Part>
+            <Part part="head" style={partStyle}>
                 <ellipse
                     cx="60"
                     cy="62"
@@ -35,8 +38,8 @@ export function Dog({ children, ...props }: SVGProps<SVGSVGElement>) {
                     stroke="var(--color-ink)"
                     strokeWidth="3"
                 />
-            </g>
-            <g data-part="ears" style={earsStyle}>
+            </Part>
+            <Part part="ears" style={earsStyle}>
                 <ellipse
                     cx="28"
                     cy="60"
@@ -57,8 +60,8 @@ export function Dog({ children, ...props }: SVGProps<SVGSVGElement>) {
                     stroke="var(--color-ink)"
                     strokeWidth="3"
                 />
-            </g>
-            <g data-part="mouth" style={partStyle}>
+            </Part>
+            <Part part="mouth" style={partStyle}>
                 <ellipse
                     cx="60"
                     cy="78"
@@ -75,8 +78,8 @@ export function Dog({ children, ...props }: SVGProps<SVGSVGElement>) {
                     strokeWidth="2.5"
                     strokeLinejoin="round"
                 />
-            </g>
-            <g data-part="nose" style={partStyle}>
+            </Part>
+            <Part part="nose" style={partStyle}>
                 <ellipse
                     cx="60"
                     cy="73"
@@ -84,11 +87,11 @@ export function Dog({ children, ...props }: SVGProps<SVGSVGElement>) {
                     ry="4.5"
                     fill="var(--color-ink)"
                 />
-            </g>
-            <g data-part="eyes" style={partStyle}>
+            </Part>
+            <Part part="eyes" style={partStyle}>
                 <circle cx="47" cy="58" r="5" fill="var(--color-ink)" />
                 <circle cx="73" cy="58" r="5" fill="var(--color-ink)" />
-            </g>
+            </Part>
         </svg>
     );
 }

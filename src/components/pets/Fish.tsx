@@ -1,6 +1,9 @@
 // outsource dependencies
 import type { SVGProps, CSSProperties } from "react";
 
+// local dependencies
+import { Part } from "./Part";
+
 const partStyle: CSSProperties = {
     transformBox: "fill-box",
     transformOrigin: "center",
@@ -10,7 +13,7 @@ export function Fish({ children, ...props }: SVGProps<SVGSVGElement>) {
     return (
         <svg viewBox="0 0 120 120" {...props}>
             {children}
-            <g data-part="background">
+            <Part part="background">
                 <circle
                     cx="60"
                     cy="60"
@@ -19,8 +22,8 @@ export function Fish({ children, ...props }: SVGProps<SVGSVGElement>) {
                     stroke="var(--color-ink)"
                     strokeWidth="3"
                 />
-            </g>
-            <g data-part="fins" style={partStyle}>
+            </Part>
+            <Part part="fins" style={partStyle}>
                 <path
                     d="M84 60 L106 40 L106 80 Z"
                     fill="var(--color-sunny)"
@@ -35,8 +38,8 @@ export function Fish({ children, ...props }: SVGProps<SVGSVGElement>) {
                     strokeWidth="3"
                     strokeLinejoin="round"
                 />
-            </g>
-            <g data-part="body" style={partStyle}>
+            </Part>
+            <Part part="body" style={partStyle}>
                 <ellipse
                     cx="54"
                     cy="62"
@@ -53,8 +56,8 @@ export function Fish({ children, ...props }: SVGProps<SVGSVGElement>) {
                     strokeWidth="3"
                     strokeLinecap="round"
                 />
-            </g>
-            <g data-part="eyes" style={partStyle}>
+            </Part>
+            <Part part="eyes" style={partStyle}>
                 <circle
                     cx="38"
                     cy="57"
@@ -64,8 +67,8 @@ export function Fish({ children, ...props }: SVGProps<SVGSVGElement>) {
                     strokeWidth="3"
                 />
                 <circle cx="38" cy="57" r="3.5" fill="var(--color-ink)" />
-            </g>
-            <g data-part="mouth" style={partStyle}>
+            </Part>
+            <Part part="mouth" style={partStyle}>
                 <path
                     d="M26 70 Q30 74 34 70"
                     fill="none"
@@ -73,8 +76,8 @@ export function Fish({ children, ...props }: SVGProps<SVGSVGElement>) {
                     strokeWidth="2.5"
                     strokeLinecap="round"
                 />
-            </g>
-            <g data-part="extras" style={partStyle}>
+            </Part>
+            <Part part="extras" style={partStyle}>
                 <circle
                     cx="96"
                     cy="28"
@@ -91,7 +94,7 @@ export function Fish({ children, ...props }: SVGProps<SVGSVGElement>) {
                     stroke="var(--color-ink)"
                     strokeWidth="2"
                 />
-            </g>
+            </Part>
         </svg>
     );
 }

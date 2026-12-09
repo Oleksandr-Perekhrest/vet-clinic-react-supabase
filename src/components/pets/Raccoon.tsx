@@ -1,6 +1,9 @@
 // outsource dependencies
 import type { SVGProps, CSSProperties } from "react";
 
+// local dependencies
+import { Part } from "./Part";
+
 const partStyle: CSSProperties = {
     transformBox: "fill-box",
     transformOrigin: "center",
@@ -15,7 +18,7 @@ export function Raccoon({ children, ...props }: SVGProps<SVGSVGElement>) {
     return (
         <svg viewBox="0 0 120 120" {...props}>
             {children}
-            <g data-part="background">
+            <Part part="background">
                 <circle
                     cx="60"
                     cy="60"
@@ -24,8 +27,8 @@ export function Raccoon({ children, ...props }: SVGProps<SVGSVGElement>) {
                     stroke="var(--color-ink)"
                     strokeWidth="3"
                 />
-            </g>
-            <g data-part="ears" style={earsStyle}>
+            </Part>
+            <Part part="ears" style={earsStyle}>
                 <circle
                     cx="34"
                     cy="36"
@@ -42,8 +45,8 @@ export function Raccoon({ children, ...props }: SVGProps<SVGSVGElement>) {
                     stroke="var(--color-ink)"
                     strokeWidth="3"
                 />
-            </g>
-            <g data-part="head" style={partStyle}>
+            </Part>
+            <Part part="head" style={partStyle}>
                 <ellipse
                     cx="60"
                     cy="64"
@@ -57,12 +60,12 @@ export function Raccoon({ children, ...props }: SVGProps<SVGSVGElement>) {
                     d="M26 62 Q44 46 60 58 Q76 46 94 62 Q76 72 60 64 Q44 72 26 62 Z"
                     fill="var(--color-ink)"
                 />
-            </g>
-            <g data-part="eyes" style={partStyle}>
+            </Part>
+            <Part part="eyes" style={partStyle}>
                 <circle cx="46" cy="60" r="4.5" fill="var(--color-white)" />
                 <circle cx="74" cy="60" r="4.5" fill="var(--color-white)" />
-            </g>
-            <g data-part="mouth" style={partStyle}>
+            </Part>
+            <Part part="mouth" style={partStyle}>
                 <ellipse
                     cx="60"
                     cy="80"
@@ -73,7 +76,7 @@ export function Raccoon({ children, ...props }: SVGProps<SVGSVGElement>) {
                     strokeWidth="3"
                 />
                 <circle cx="60" cy="76" r="4" fill="var(--color-ink)" />
-            </g>
+            </Part>
         </svg>
     );
 }

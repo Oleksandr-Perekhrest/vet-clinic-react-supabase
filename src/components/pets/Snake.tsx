@@ -1,5 +1,9 @@
 // outsource dependencies
+import { useId } from "react";
 import type { SVGProps, CSSProperties } from "react";
+
+// local dependencies
+import { Part } from "./Part";
 
 const partStyle: CSSProperties = {
     transformBox: "fill-box",
@@ -10,10 +14,16 @@ const COIL_PATH =
     "M24 92 C40 106 86 106 96 88 C104 72 84 64 66 72 C52 78 44 70 52 58";
 
 export function Snake({ children, ...props }: SVGProps<SVGSVGElement>) {
+    const clipId = useId();
     return (
         <svg viewBox="0 0 120 120" {...props}>
             {children}
-            <g data-part="background">
+            <defs>
+                <clipPath id={clipId}>
+                    <circle cx="60" cy="60" r="56" />
+                </clipPath>
+            </defs>
+            <Part part="background">
                 <circle
                     cx="60"
                     cy="60"
@@ -22,8 +32,8 @@ export function Snake({ children, ...props }: SVGProps<SVGSVGElement>) {
                     stroke="var(--color-ink)"
                     strokeWidth="3"
                 />
-            </g>
-            <g data-part="body" style={partStyle}>
+            </Part>
+            <Part part="body" style={partStyle} clipPath={`url(#${clipId})`}>
                 <path
                     d={COIL_PATH}
                     fill="none"
@@ -38,8 +48,16 @@ export function Snake({ children, ...props }: SVGProps<SVGSVGElement>) {
                     strokeWidth="16"
                     strokeLinecap="round"
                 />
-            </g>
-            <g data-part="extras" style={partStyle}>
+            </Part>
+            <circle
+                cx="60"
+                cy="60"
+                r="56"
+                fill="none"
+                stroke="var(--color-ink)"
+                strokeWidth="3"
+            />
+            <Part part="extras" style={partStyle}>
                 <path
                     d="M62 60 L62 68 M62 68 L57 73 M62 68 L67 73"
                     fill="none"
@@ -47,8 +65,8 @@ export function Snake({ children, ...props }: SVGProps<SVGSVGElement>) {
                     strokeWidth="3"
                     strokeLinecap="round"
                 />
-            </g>
-            <g data-part="head" style={partStyle}>
+            </Part>
+            <Part part="head" style={partStyle}>
                 <ellipse
                     cx="62"
                     cy="44"
@@ -58,12 +76,12 @@ export function Snake({ children, ...props }: SVGProps<SVGSVGElement>) {
                     stroke="var(--color-ink)"
                     strokeWidth="3"
                 />
-            </g>
-            <g data-part="eyes" style={partStyle}>
+            </Part>
+            <Part part="eyes" style={partStyle}>
                 <circle cx="54" cy="40" r="4.5" fill="var(--color-ink)" />
                 <circle cx="70" cy="40" r="4.5" fill="var(--color-ink)" />
-            </g>
-            <g data-part="mouth" style={partStyle}>
+            </Part>
+            <Part part="mouth" style={partStyle}>
                 <path
                     d="M56 51 Q62 55 68 51"
                     fill="none"
@@ -71,7 +89,7 @@ export function Snake({ children, ...props }: SVGProps<SVGSVGElement>) {
                     strokeWidth="2.5"
                     strokeLinecap="round"
                 />
-            </g>
+            </Part>
         </svg>
     );
 }
