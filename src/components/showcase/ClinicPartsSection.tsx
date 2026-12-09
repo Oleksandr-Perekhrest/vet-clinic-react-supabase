@@ -1,4 +1,5 @@
 // outsource dependencies
+import { useId } from "react";
 import { toast } from "sonner";
 import type { ReactNode } from "react";
 import { Home, BarChart3, Stethoscope, ClipboardList } from "lucide-react";
@@ -8,16 +9,105 @@ import { cn } from "@/lib/utils";
 import { Door } from "@/components/clinic/Door";
 import { ModeProvider } from "@/components/ui/mode";
 import { Ticket } from "@/components/clinic/Ticket";
+import { HoldChip } from "@/components/clinic/HoldChip";
 import { PetAvatar } from "@/components/pets/PetAvatar";
-import { HoldToConfirm } from "@/components/clinic/HoldToConfirm";
+import { HoldHandle } from "@/components/clinic/HoldHandle";
 import { SPECIES, type Species } from "@/components/pets/species";
 import { RadialProgress } from "@/components/clinic/RadialProgress";
+import { useHoldToConfirm } from "@/components/clinic/useHoldToConfirm";
+
+const HOLD_DURATION_MS = 1500;
 
 function Caption({ children }: { children: ReactNode }) {
     return (
         <p className="mt-6 mb-3 uppercase text-label text-ink-muted">
             {children}
         </p>
+    );
+}
+
+function NurseHoldDemo() {
+    const chipId = useId();
+    const { progress, holding, handlers } = useHoldToConfirm({
+        duration: HOLD_DURATION_MS,
+        onConfirm: () => toast.success("Handed ticket C14 to Dr. Cat"),
+    });
+    const remainingMs = HOLD_DURATION_MS * (1 - progress);
+
+    return (
+        <div className="flex flex-col items-center gap-3">
+            <RadialProgress
+                value={progress}
+                size={116}
+                thickness={6}
+                tone="ink"
+                label={`Hold progress ${Math.round(progress * 100)}%`}
+            >
+                <span className="relative inline-flex">
+                    <PetAvatar species="cat" size={64} decorative />
+                    <span className="absolute -top-2 -right-2">
+                        <HoldHandle
+                            variant="badge"
+                            label="Hold to give ticket C14"
+                            describedById={holding ? chipId : undefined}
+                            handlers={handlers}
+                        />
+                    </span>
+                </span>
+            </RadialProgress>
+            {holding ? (
+                <HoldChip
+                    id={chipId}
+                    label="Hold to give ticket C14 ·"
+                    remainingMs={remainingMs}
+                />
+            ) : (
+                <span className="text-caption text-ink-muted">
+                    Press and hold the paw badge
+                </span>
+            )}
+        </div>
+    );
+}
+
+function DoctorHoldDemo() {
+    const chipId = useId();
+    const { progress, holding, handlers } = useHoldToConfirm({
+        duration: HOLD_DURATION_MS,
+        onConfirm: () => toast.success("Examined Luna"),
+    });
+    const remainingMs = HOLD_DURATION_MS * (1 - progress);
+
+    return (
+        <div className="flex flex-col items-center gap-4">
+            <RadialProgress
+                value={progress}
+                size={188}
+                thickness={6}
+                tone="sunny"
+                label={`Exam progress ${Math.round(progress * 100)}%`}
+            >
+                <PetAvatar species="dog" size={140} decorative />
+            </RadialProgress>
+            <HoldHandle
+                variant="tool"
+                label="Hold to examine Luna"
+                icon={<Stethoscope className="size-8" />}
+                describedById={holding ? chipId : undefined}
+                handlers={handlers}
+            />
+            {holding ? (
+                <HoldChip
+                    id={chipId}
+                    label="Listening…"
+                    remainingMs={remainingMs}
+                />
+            ) : (
+                <span className="text-caption text-ink-muted">
+                    Press and hold the stethoscope
+                </span>
+            )}
+        </div>
     );
 }
 
@@ -53,24 +143,23 @@ export function ClinicPartsSection() {
                 <h3 className="font-display text-title text-ink">
                     Radial progress
                 </h3>
-                <Caption>
-                    Play · ring around a lobby pet, tone shifts as time runs out
-                </Caption>
+                <Caption>Play · exam ring, tone sunny, 188 px</Caption>
                 <ul className="flex flex-wrap items-end gap-8">
-                    {[0.85, 0.6, 0.35, 0.1].map((v, idx) => (
+                    {[0.2, 0.55, 0.9].map((v, idx) => (
                         <li
                             key={v}
                             className="flex flex-col items-center gap-2"
                         >
                             <RadialProgress
                                 value={v}
-                                size={96}
+                                size={188}
                                 thickness={6}
-                                label={`Time left ${Math.round(v * 100)}%`}
+                                tone="sunny"
+                                label={`Exam progress ${Math.round(v * 100)}%`}
                             >
                                 <PetAvatar
                                     species={SPECIES[idx % SPECIES.length]}
-                                    size={64}
+                                    size={140}
                                     decorative
                                 />
                             </RadialProgress>
@@ -80,7 +169,7 @@ export function ClinicPartsSection() {
                         </li>
                     ))}
                 </ul>
-                <Caption>Work · nurse screen, 72px ring</Caption>
+                <Caption>Work · nurse lobby rings, tone ink, 72 px</Caption>
                 <ModeProvider mode="work">
                     <ul className="flex flex-wrap items-end gap-8">
                         {[0.9, 0.5, 0.2].map((v, idx) => (
@@ -111,58 +200,24 @@ export function ClinicPartsSection() {
                 </ModeProvider>
             </div>
 
-            {/* ── HoldToConfirm ────────────────────────────────── */}
+            {/* ── Hold mechanic ────────────────────────────────── */}
             <div className="mt-14">
                 <h3 className="font-display text-title text-ink">
                     Hold to confirm
                 </h3>
                 <p className="mt-2 text-body text-ink-muted">
-                    Press and hold for 1.5 seconds (pointer, or Space / Enter
-                    key). Reduced motion keeps the chip but skips the fill.
+                    The progress ring wraps the target, not the handle. Press
+                    and hold for 1.5 s (pointer, or Space / Enter). The chip
+                    announces at most every 0.5 s.
                 </p>
-                <Caption>
-                    Play · doctor's stethoscope tray and paw badge
-                </Caption>
-                <div className="flex flex-wrap items-start gap-10">
-                    <HoldToConfirm
-                        variant="tool"
-                        label="Hold to examine Luna"
-                        icon={<Stethoscope className="size-8" />}
-                        onConfirm={() => toast.success("Examining Luna")}
-                    />
-                    <HoldToConfirm
-                        variant="badge"
-                        label="Hold to give ticket D-11"
-                        pawBadge={false}
-                        onConfirm={() =>
-                            toast.success("Handed ticket D-11 to Dr. Dog")
-                        }
-                    />
-                    <HoldToConfirm
-                        variant="tool"
-                        label="Disabled"
-                        icon={<Stethoscope className="size-8" />}
-                        disabled
-                        onConfirm={() => {}}
-                    />
+                <Caption>Play · doctor exam ring + stethoscope tray</Caption>
+                <div className="flex flex-wrap items-start gap-12">
+                    <DoctorHoldDemo />
                 </div>
-                <Caption>Work · nurse drag handle</Caption>
+                <Caption>Work · nurse lobby ring + paw badge handle</Caption>
                 <ModeProvider mode="work">
-                    <div className="flex flex-wrap items-start gap-10">
-                        <HoldToConfirm
-                            variant="badge"
-                            label="Hold to give ticket C-14"
-                            pawBadge={false}
-                            onConfirm={() =>
-                                toast.success("Handed ticket C-14 to Dr. Cat")
-                            }
-                        />
-                        <HoldToConfirm
-                            variant="tool"
-                            label="Hold to call next pet"
-                            icon={<ClipboardList className="size-8" />}
-                            onConfirm={() => toast.success("Called next pet")}
-                        />
+                    <div className="flex flex-wrap items-start gap-12">
+                        <NurseHoldDemo />
                     </div>
                 </ModeProvider>
             </div>

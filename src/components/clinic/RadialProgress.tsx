@@ -4,23 +4,19 @@ import type { ReactNode } from "react";
 // local dependencies
 import { cn } from "@/lib/utils";
 
+type RadialProgressTone = "ink" | "sunny" | "coral";
+
 type RadialProgressProps = {
     value: number;
     size?: number;
     thickness?: number;
     label: string;
-    tone?: "auto" | "ink" | "sunny" | "coral";
+    tone?: RadialProgressTone;
     children?: ReactNode;
     className?: string;
 };
 
-function pickTone(value: number): "ink" | "sunny" | "coral" {
-    if (value < 0.2) return "coral";
-    if (value < 0.5) return "sunny";
-    return "ink";
-}
-
-const TONE_STROKE: Record<"ink" | "sunny" | "coral", string> = {
+const TONE_STROKE: Record<RadialProgressTone, string> = {
     ink: "var(--color-ink)",
     sunny: "var(--color-sunny)",
     coral: "var(--color-coral)",
@@ -31,13 +27,12 @@ export function RadialProgress({
     size = 72,
     thickness = 4,
     label,
-    tone = "auto",
+    tone = "ink",
     children,
     className,
 }: RadialProgressProps) {
     const clamped = Math.max(0, Math.min(1, value));
-    const resolvedTone = tone === "auto" ? pickTone(clamped) : tone;
-    const stroke = TONE_STROKE[resolvedTone];
+    const stroke = TONE_STROKE[tone];
     const center = size / 2;
     const radius = center - thickness;
     const circumference = 2 * Math.PI * radius;

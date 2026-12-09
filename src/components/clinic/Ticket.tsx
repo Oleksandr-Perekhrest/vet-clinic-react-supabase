@@ -19,7 +19,7 @@ type TicketProps = {
 };
 
 function ticketCode(species: Species, number: number): string {
-    return `${SPECIES_LETTER[species]}-${number}`;
+    return `${SPECIES_LETTER[species]}${number}`;
 }
 
 export function Ticket({
