@@ -1,0 +1,2568 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Pawspital — Doctor visit room</title>
+        <script src="./support.js"></script>
+    </head>
+    <body>
+        <x-dc>
+            <helmet>
+                <link rel="preconnect" href="https://fonts.googleapis.com" />
+                <link
+                    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;600;700;800&amp;display=swap"
+                    rel="stylesheet"
+                />
+                <style>
+                    body {
+                        margin: 0;
+                    }
+                    a {
+                        color: #1f2335;
+                    }
+                    a:hover {
+                        color: #000;
+                    }
+                    a:focus-visible,
+                    button:focus-visible,
+                    input:focus-visible,
+                    select:focus-visible,
+                    textarea:focus-visible {
+                        outline: 3px solid #1f2335;
+                        outline-offset: 3px;
+                    }
+                    .sr-only {
+                        position: absolute;
+                        width: 1px;
+                        height: 1px;
+                        padding: 0;
+                        margin: -1px;
+                        overflow: hidden;
+                        clip: rect(0, 0, 0, 0);
+                        white-space: nowrap;
+                        border: 0;
+                    }
+                </style>
+            </helmet>
+            <div
+                style="
+                    min-height: 100vh;
+                    background: #fff7e8;
+                    color: #1f2335;
+                    font-family: &quot;Nunito&quot;, system-ui, sans-serif;
+                "
+            >
+                <header
+                    style="
+                        background: #ffffff;
+                        border-bottom: 1.5px solid #8c8676;
+                    "
+                >
+                    <div
+                        style="
+                            max-width: 1280px;
+                            margin: 0 auto;
+                            box-sizing: border-box;
+                            padding: 12px 32px;
+                            display: flex;
+                            flex-wrap: wrap;
+                            align-items: center;
+                            gap: 12px 32px;
+                        "
+                    >
+                        <a
+                            href="#"
+                            style="
+                                display: flex;
+                                align-items: center;
+                                gap: 10px;
+                                text-decoration: none;
+                                color: #1f2335;
+                            "
+                        >
+                            <span
+                                style="
+                                    width: 32px;
+                                    height: 32px;
+                                    border-radius: 999px;
+                                    background: #ff6b57;
+                                    border: 2px solid #1f2335;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                "
+                                ><svg
+                                    width="18"
+                                    height="18"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="#1F2335"
+                                    stroke-width="2.25"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                    style="flex: none"
+                                >
+                                    <circle cx="11" cy="4" r="2"></circle>
+                                    <circle cx="18" cy="8" r="2"></circle>
+                                    <circle cx="20" cy="16" r="2"></circle>
+                                    <path
+                                        d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"
+                                    ></path></svg
+                            ></span>
+                            <span
+                                style="
+                                    font-family:
+                                        &quot;Fredoka&quot;, sans-serif;
+                                    font-weight: 700;
+                                    font-size: 20px;
+                                    line-height: 1;
+                                "
+                                >Pawspital</span
+                            >
+                        </a>
+                        <nav
+                            aria-label="Doctor"
+                            style="flex: 1 1 auto; display: flex"
+                        >
+                            <span
+                                style="
+                                    display: inline-flex;
+                                    padding: 3px;
+                                    border-radius: 12px;
+                                    border: 1.5px solid #8c8676;
+                                    background: #fff7e8;
+                                "
+                            >
+                                <a
+                                    href="#"
+                                    aria-current="page"
+                                    style="
+                                        font-weight: 800;
+                                        font-size: 15px;
+                                        padding: 6px 14px;
+                                        border-radius: 9px;
+                                        background: #ffd23f;
+                                        border: 1.5px solid #1f2335;
+                                        text-decoration: none;
+                                        color: #1f2335;
+                                    "
+                                    >Visit room</a
+                                >
+                                <a
+                                    href="#"
+                                    style="
+                                        font-weight: 700;
+                                        font-size: 15px;
+                                        padding: 6px 14px;
+                                        border-radius: 9px;
+                                        border: 1.5px solid transparent;
+                                        text-decoration: none;
+                                        color: #1f2335;
+                                    "
+                                    >Dashboard</a
+                                >
+                            </span>
+                        </nav>
+                        <button
+                            type="button"
+                            aria-label="Signed in as Dr. Max, doctor. Switch role"
+                            style="
+                                display: flex;
+                                align-items: center;
+                                gap: 10px;
+                                padding: 4px 12px 4px 4px;
+                                border-radius: 999px;
+                                border: 1.5px solid #8c8676;
+                                background: #ffffff;
+                                cursor: pointer;
+                                font-family: &quot;Nunito&quot;, sans-serif;
+                                color: #1f2335;
+                            "
+                        >
+                            <span
+                                style="
+                                    width: 30px;
+                                    height: 30px;
+                                    border-radius: 999px;
+                                    background: #5ab8ff;
+                                    border: 1.5px solid #1f2335;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    font-family:
+                                        &quot;Fredoka&quot;, sans-serif;
+                                    font-weight: 700;
+                                    font-size: 14px;
+                                "
+                                >M</span
+                            >
+                            <span
+                                style="
+                                    display: flex;
+                                    flex-direction: column;
+                                    align-items: flex-start;
+                                    line-height: 1.15;
+                                "
+                            >
+                                <span style="font-weight: 800; font-size: 14px"
+                                    >Dr. Max</span
+                                >
+                                <span
+                                    style="
+                                        font-weight: 600;
+                                        font-size: 12px;
+                                        color: #5b5f73;
+                                    "
+                                    >Head doctor</span
+                                >
+                            </span>
+                            <svg
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="#1F2335"
+                                stroke-width="2.25"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                                style="flex: none"
+                            >
+                                <path d="m6 9 6 6 6-6"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </header>
+
+                <main
+                    style="
+                        max-width: 1280px;
+                        margin: 0 auto;
+                        box-sizing: border-box;
+                        padding: 24px 32px 48px;
+                        display: flex;
+                        flex-wrap: wrap;
+                        align-items: flex-start;
+                        gap: 24px;
+                    "
+                >
+                    <section
+                        aria-label="Visit room"
+                        style="
+                            flex: 999 1 640px;
+                            min-width: 0;
+                            border-radius: 22px;
+                            background: #ffffff;
+                            border: 2.5px solid #1f2335;
+                            box-shadow: 6px 6px 0 #1f2335;
+                            padding: 20px;
+                            display: flex;
+                            flex-direction: column;
+                            gap: 16px;
+                        "
+                    >
+                        <div
+                            style="
+                                display: flex;
+                                justify-content: space-between;
+                                align-items: center;
+                                gap: 12px;
+                                flex-wrap: wrap;
+                            "
+                        >
+                            <h1
+                                style="
+                                    margin: 0;
+                                    font-family:
+                                        &quot;Fredoka&quot;, sans-serif;
+                                    font-weight: 600;
+                                    font-size: 28px;
+                                    line-height: 34px;
+                                "
+                            >
+                                Visit room
+                            </h1>
+                            <span
+                                style="
+                                    font-size: 13px;
+                                    line-height: 18px;
+                                    font-weight: 800;
+                                    padding: 4px 10px;
+                                    border-radius: 999px;
+                                    border: 2px solid #1f2335;
+                                    background: #ffe1dc;
+                                "
+                                >Running 10 min late</span
+                            >
+                        </div>
+                        <div style="overflow-x: auto">
+                            <div
+                                role="img"
+                                aria-label="{{ roomLabel }}"
+                                style="
+                                    position: relative;
+                                    width: 100%;
+                                    min-width: 600px;
+                                    aspect-ratio: 760 / 520;
+                                    border-radius: 18px;
+                                    background: #fff0d6;
+                                    border: 2.5px solid #1f2335;
+                                    overflow: hidden;
+                                "
+                            >
+                                <div
+                                    style="
+                                        position: absolute;
+                                        left: 0%;
+                                        top: 0%;
+                                        width: 100%;
+                                        height: 28.846%;
+                                        box-sizing: border-box;
+                                        background: #dcefff;
+                                        border-bottom: 2.5px solid #1f2335;
+                                        border-radius: 18px 18px 0 0;
+                                    "
+                                ></div>
+                                <div
+                                    style="
+                                        position: absolute;
+                                        left: 68.421%;
+                                        top: 5.385%;
+                                        width: 19.737%;
+                                        height: 17.692%;
+                                        box-sizing: border-box;
+                                        border-radius: 12px;
+                                        background: #ffffff;
+                                        border: 2.5px solid #1f2335;
+                                        box-shadow: inset 0 -30px 0 #d5f7ee;
+                                    "
+                                ></div>
+                                <div
+                                    style="
+                                        position: absolute;
+                                        left: 48.947%;
+                                        top: 4.231%;
+                                        width: 14.737%;
+                                        height: 25%;
+                                        box-sizing: border-box;
+                                        border-radius: 56px 56px 0 0;
+                                        background: #ffd23f;
+                                        border: 2.5px solid #1f2335;
+                                        border-bottom: 0;
+                                    "
+                                ></div>
+                                <div
+                                    style="
+                                        position: absolute;
+                                        left: 50.526%;
+                                        top: 11.154%;
+                                        width: 11.579%;
+                                        height: 7.692%;
+                                        box-sizing: border-box;
+                                        border-radius: 8px;
+                                        background: #ffffff;
+                                        border: 2px solid #1f2335;
+                                    "
+                                >
+                                    <span
+                                        style="
+                                            display: flex;
+                                            height: 100%;
+                                            flex-direction: column;
+                                            align-items: center;
+                                            justify-content: center;
+                                            font-family:
+                                                &quot;Fredoka&quot;, sans-serif;
+                                            font-weight: 600;
+                                            font-size: 13px;
+                                            line-height: 15px;
+                                            text-align: center;
+                                        "
+                                        >Dr. Max<span
+                                            style="
+                                                font-family:
+                                                    &quot;Nunito&quot;,
+                                                    sans-serif;
+                                                font-weight: 700;
+                                                font-size: 11px;
+                                            "
+                                            >Head doctor</span
+                                        ></span
+                                    >
+                                </div>
+                                <div
+                                    style="
+                                        position: absolute;
+                                        left: 61.316%;
+                                        top: 22.692%;
+                                        transform: translate(-50%, -50%);
+                                    "
+                                >
+                                    <span
+                                        style="
+                                            display: block;
+                                            width: 12px;
+                                            height: 12px;
+                                            border-radius: 999px;
+                                            background: #ffffff;
+                                            border: 2.5px solid #1f2335;
+                                        "
+                                    ></span>
+                                </div>
+                                <div
+                                    style="
+                                        position: absolute;
+                                        left: 31.579%;
+                                        top: 66.538%;
+                                        width: 36.842%;
+                                        height: 6.538%;
+                                        box-sizing: border-box;
+                                        border-radius: 12px;
+                                        background: #3dd6b0;
+                                        border: 2.5px solid #1f2335;
+                                        box-shadow: 4px 4px 0 #1f2335;
+                                    "
+                                ></div>
+                                <div
+                                    style="
+                                        position: absolute;
+                                        left: 35.526%;
+                                        top: 73.077%;
+                                        width: 2.105%;
+                                        height: 17.308%;
+                                        box-sizing: border-box;
+                                        background: #8c8676;
+                                        border: 2.5px solid #1f2335;
+                                        border-top: 0;
+                                    "
+                                ></div>
+                                <div
+                                    style="
+                                        position: absolute;
+                                        left: 62.368%;
+                                        top: 73.077%;
+                                        width: 2.105%;
+                                        height: 17.308%;
+                                        box-sizing: border-box;
+                                        background: #8c8676;
+                                        border: 2.5px solid #1f2335;
+                                        border-top: 0;
+                                    "
+                                ></div>
+                                <div
+                                    style="
+                                        position: absolute;
+                                        left: 73.684%;
+                                        top: 73.846%;
+                                        width: 23.158%;
+                                        height: 22.308%;
+                                        box-sizing: border-box;
+                                        border-radius: 16px;
+                                        background: #ffffff;
+                                        border: 2.5px solid #1f2335;
+                                    "
+                                >
+                                    <div
+                                        style="
+                                            display: flex;
+                                            flex-direction: column;
+                                            gap: 8px;
+                                            padding: 10px 12px;
+                                            height: 100%;
+                                            box-sizing: border-box;
+                                        "
+                                    >
+                                        <span
+                                            style="
+                                                font-size: 13px;
+                                                line-height: 18px;
+                                                font-weight: 800;
+                                                letter-spacing: 0.08em;
+                                                text-transform: uppercase;
+                                            "
+                                            >Tools</span
+                                        >
+                                        <div
+                                            style="
+                                                display: flex;
+                                                gap: 10px;
+                                                align-items: center;
+                                            "
+                                        >
+                                            <sc-if
+                                                value="{{ stethoInTray }}"
+                                                hint-placeholder-val="{{ true }}"
+                                                ><span
+                                                    style="
+                                                        position: relative;
+                                                        display: flex;
+                                                    "
+                                                    ><button
+                                                        type="button"
+                                                        aria-label="Stethoscope. Drag it onto the patient, or press Enter to examine"
+                                                        style="
+                                                            width: 64px;
+                                                            height: 64px;
+                                                            border-radius: 16px;
+                                                            border: 2.5px solid
+                                                                #1f2335;
+                                                            background: #fff3c4;
+                                                            box-shadow: 3px 3px
+                                                                0 #1f2335;
+                                                            display: flex;
+                                                            align-items: center;
+                                                            justify-content: center;
+                                                            cursor: grab;
+                                                        "
+                                                    >
+                                                        <svg
+                                                            width="36"
+                                                            height="36"
+                                                            viewBox="0 0 24 24"
+                                                            fill="none"
+                                                            stroke="#1F2335"
+                                                            stroke-width="2"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round"
+                                                            aria-hidden="true"
+                                                            style="flex: none"
+                                                        >
+                                                            <path
+                                                                d="M11 2v2"
+                                                            ></path>
+                                                            <path
+                                                                d="M5 2v2"
+                                                            ></path>
+                                                            <path
+                                                                d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"
+                                                            ></path>
+                                                            <path
+                                                                d="M8 15a6 6 0 0 0 12 0v-3"
+                                                            ></path>
+                                                            <circle
+                                                                cx="20"
+                                                                cy="10"
+                                                                r="2"
+                                                            ></circle>
+                                                        </svg></button
+                                                    ><span
+                                                        style="
+                                                            position: absolute;
+                                                            right: -10px;
+                                                            top: -10px;
+                                                            width: 26px;
+                                                            height: 26px;
+                                                            border-radius: 999px;
+                                                            background: #ffd23f;
+                                                            border: 1.5px solid
+                                                                #1f2335;
+                                                            display: flex;
+                                                            align-items: center;
+                                                            justify-content: center;
+                                                        "
+                                                        ><svg
+                                                            width="15"
+                                                            height="15"
+                                                            viewBox="0 0 24 24"
+                                                            fill="none"
+                                                            stroke="#1F2335"
+                                                            stroke-width="2.25"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round"
+                                                            aria-hidden="true"
+                                                            style="flex: none"
+                                                        >
+                                                            <path
+                                                                d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"
+                                                            ></path>
+                                                            <path
+                                                                d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"
+                                                            ></path>
+                                                            <path
+                                                                d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"
+                                                            ></path>
+                                                            <path
+                                                                d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"
+                                                            ></path></svg></span></span
+                                            ></sc-if>
+                                            <sc-if
+                                                value="{{ stethoOut }}"
+                                                hint-placeholder-val="{{ false }}"
+                                                ><span
+                                                    aria-hidden="true"
+                                                    style="
+                                                        display: block;
+                                                        width: 64px;
+                                                        height: 64px;
+                                                        box-sizing: border-box;
+                                                        border-radius: 16px;
+                                                        border: 2.5px dashed
+                                                            #8c8676;
+                                                    "
+                                                ></span
+                                            ></sc-if>
+                                            <span
+                                                style="
+                                                    width: 48px;
+                                                    height: 48px;
+                                                    border-radius: 14px;
+                                                    border: 2px solid #b8bccb;
+                                                    background: #ffffff;
+                                                    display: flex;
+                                                    align-items: center;
+                                                    justify-content: center;
+                                                    opacity: 0.6;
+                                                "
+                                                aria-hidden="true"
+                                                ><svg
+                                                    width="24"
+                                                    height="24"
+                                                    viewBox="0 0 24 24"
+                                                    fill="none"
+                                                    stroke="#1F2335"
+                                                    stroke-width="2"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    aria-hidden="true"
+                                                    style="flex: none"
+                                                >
+                                                    <path d="m18 2 4 4"></path>
+                                                    <path d="m17 7 3-3"></path>
+                                                    <path
+                                                        d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"
+                                                    ></path>
+                                                    <path d="m9 11 4 4"></path>
+                                                    <path d="m5 19-3 3"></path>
+                                                    <path
+                                                        d="m14 4 6 6"
+                                                    ></path></svg
+                                            ></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <sc-if
+                                    value="{{ onTable }}"
+                                    hint-placeholder-val="{{ false }}"
+                                    ><div
+                                        style="
+                                            position: absolute;
+                                            left: 50%;
+                                            top: 51.923%;
+                                            transform: translate(-50%, -50%);
+                                        "
+                                    >
+                                        <svg
+                                            width="150"
+                                            height="150"
+                                            viewBox="0 0 120 120"
+                                            role="img"
+                                            aria-label="Luna the dog"
+                                            style="flex: none"
+                                        >
+                                            <circle
+                                                cx="60"
+                                                cy="60"
+                                                r="56"
+                                                fill="#3DD6B0"
+                                                stroke="#1F2335"
+                                                stroke-width="3"
+                                            ></circle>
+                                            <ellipse
+                                                cx="60"
+                                                cy="62"
+                                                rx="33"
+                                                ry="30"
+                                                fill="#F2B279"
+                                                stroke="#1F2335"
+                                                stroke-width="3"
+                                            ></ellipse>
+                                            <ellipse
+                                                cx="28"
+                                                cy="60"
+                                                rx="11"
+                                                ry="22"
+                                                transform="rotate(18 28 60)"
+                                                fill="#C97B4A"
+                                                stroke="#1F2335"
+                                                stroke-width="3"
+                                            ></ellipse>
+                                            <ellipse
+                                                cx="92"
+                                                cy="60"
+                                                rx="11"
+                                                ry="22"
+                                                transform="rotate(-18 92 60)"
+                                                fill="#C97B4A"
+                                                stroke="#1F2335"
+                                                stroke-width="3"
+                                            ></ellipse>
+                                            <ellipse
+                                                cx="60"
+                                                cy="78"
+                                                rx="17"
+                                                ry="12"
+                                                fill="#FFF1DC"
+                                                stroke="#1F2335"
+                                                stroke-width="3"
+                                            ></ellipse>
+                                            <path
+                                                d="M56 88 Q60 98 64 88 Z"
+                                                fill="#FF6B57"
+                                                stroke="#1F2335"
+                                                stroke-width="2.5"
+                                                stroke-linejoin="round"
+                                            ></path>
+                                            <ellipse
+                                                cx="60"
+                                                cy="73"
+                                                rx="6"
+                                                ry="4.5"
+                                                fill="#1F2335"
+                                            ></ellipse>
+                                            <circle
+                                                cx="47"
+                                                cy="58"
+                                                r="5"
+                                                fill="#1F2335"
+                                            ></circle>
+                                            <circle
+                                                cx="73"
+                                                cy="58"
+                                                r="5"
+                                                fill="#1F2335"
+                                            ></circle>
+                                        </svg></div></sc-if
+                                ><sc-if
+                                    value="{{ isExamining }}"
+                                    hint-placeholder-val="{{ false }}"
+                                    ><div
+                                        style="
+                                            position: absolute;
+                                            left: 50%;
+                                            top: 51.923%;
+                                            transform: translate(-50%, -50%);
+                                        "
+                                    >
+                                        <svg
+                                            width="188"
+                                            height="188"
+                                            viewBox="0 0 188 188"
+                                            aria-hidden="true"
+                                            style="display: block"
+                                        >
+                                            <circle
+                                                cx="94"
+                                                cy="94"
+                                                r="88"
+                                                fill="none"
+                                                stroke="#FFFFFF"
+                                                stroke-width="6"
+                                            ></circle>
+                                            <circle
+                                                cx="94"
+                                                cy="94"
+                                                r="88"
+                                                fill="none"
+                                                stroke="#FFD23F"
+                                                stroke-width="6"
+                                                stroke-linecap="round"
+                                                stroke-dasharray="331.8 552.9"
+                                                transform="rotate(-90 94 94)"
+                                            ></circle>
+                                        </svg>
+                                    </div>
+                                    <div
+                                        style="
+                                            position: absolute;
+                                            left: 57.632%;
+                                            top: 42.692%;
+                                            transform: translate(-50%, -50%);
+                                        "
+                                    >
+                                        <span
+                                            style="
+                                                display: flex;
+                                                width: 64px;
+                                                height: 64px;
+                                                border-radius: 16px;
+                                                border: 2.5px solid #1f2335;
+                                                background: #fff3c4;
+                                                box-shadow: 4px 6px 0
+                                                    rgba(31, 35, 53, 0.25);
+                                                align-items: center;
+                                                justify-content: center;
+                                                transform: rotate(-12deg);
+                                            "
+                                            ><svg
+                                                width="36"
+                                                height="36"
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="#1F2335"
+                                                stroke-width="2"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                aria-hidden="true"
+                                                style="flex: none"
+                                            >
+                                                <path d="M11 2v2"></path>
+                                                <path d="M5 2v2"></path>
+                                                <path
+                                                    d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"
+                                                ></path>
+                                                <path
+                                                    d="M8 15a6 6 0 0 0 12 0v-3"
+                                                ></path>
+                                                <circle
+                                                    cx="20"
+                                                    cy="10"
+                                                    r="2"
+                                                ></circle></svg
+                                        ></span>
+                                    </div>
+                                    <div
+                                        style="
+                                            position: absolute;
+                                            left: 50%;
+                                            top: 32.692%;
+                                            transform: translate(-50%, -50%);
+                                        "
+                                    >
+                                        <span
+                                            role="status"
+                                            style="
+                                                white-space: nowrap;
+                                                font-size: 13px;
+                                                line-height: 18px;
+                                                font-weight: 800;
+                                                padding: 6px 12px;
+                                                border-radius: 999px;
+                                                background: #1f2335;
+                                                color: #ffffff;
+                                            "
+                                            >Listening… 0.6 s</span
+                                        >
+                                    </div></sc-if
+                                ><sc-if
+                                    value="{{ isInvited }}"
+                                    hint-placeholder-val="{{ false }}"
+                                    ><div
+                                        style="
+                                            position: absolute;
+                                            left: 50%;
+                                            top: 32.692%;
+                                            transform: translate(-50%, -50%);
+                                        "
+                                    >
+                                        <span
+                                            style="
+                                                white-space: nowrap;
+                                                display: inline-flex;
+                                                align-items: center;
+                                                gap: 8px;
+                                                font-size: 13px;
+                                                line-height: 18px;
+                                                font-weight: 800;
+                                                padding: 6px 12px;
+                                                border-radius: 999px;
+                                                background: #ffffff;
+                                                border: 2px solid #1f2335;
+                                            "
+                                            ><svg
+                                                width="16"
+                                                height="16"
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="#1F2335"
+                                                stroke-width="2.25"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                aria-hidden="true"
+                                                style="flex: none"
+                                            >
+                                                <path
+                                                    d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"
+                                                ></path>
+                                                <path
+                                                    d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"
+                                                ></path>
+                                                <path
+                                                    d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"
+                                                ></path>
+                                                <path
+                                                    d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"
+                                                ></path></svg
+                                            >Drag the stethoscope onto
+                                            Luna</span
+                                        >
+                                    </div></sc-if
+                                ><sc-if
+                                    value="{{ isEmpty }}"
+                                    hint-placeholder-val="{{ true }}"
+                                    ><div
+                                        style="
+                                            position: absolute;
+                                            left: 50%;
+                                            top: 53.846%;
+                                            transform: translate(-50%, -50%);
+                                        "
+                                    >
+                                        <span
+                                            style="
+                                                display: flex;
+                                                flex-direction: column;
+                                                align-items: center;
+                                                gap: 6px;
+                                                text-align: center;
+                                            "
+                                            ><span
+                                                style="
+                                                    font-family:
+                                                        &quot;Fredoka&quot;,
+                                                        sans-serif;
+                                                    font-weight: 600;
+                                                    font-size: 22px;
+                                                    line-height: 28px;
+                                                "
+                                                >The room is free</span
+                                            ><span
+                                                style="
+                                                    font-size: 13px;
+                                                    line-height: 18px;
+                                                    font-weight: 600;
+                                                    color: #5b5f73;
+                                                "
+                                                >Invite a booked patient or call
+                                                one from the live queue.</span
+                                            ></span
+                                        >
+                                    </div></sc-if
+                                ><sc-if
+                                    value="{{ isDone }}"
+                                    hint-placeholder-val="{{ false }}"
+                                    ><div
+                                        style="
+                                            position: absolute;
+                                            left: 56.316%;
+                                            top: 37.692%;
+                                            transform: translate(-50%, -50%);
+                                        "
+                                    >
+                                        <span
+                                            style="
+                                                display: flex;
+                                                flex-direction: column;
+                                                align-items: center;
+                                                gap: 6px;
+                                            "
+                                            ><svg
+                                                width="64"
+                                                height="64"
+                                                viewBox="0 0 120 120"
+                                                role="img"
+                                                aria-label="Luna leaving"
+                                                style="flex: none"
+                                            >
+                                                <circle
+                                                    cx="60"
+                                                    cy="60"
+                                                    r="56"
+                                                    fill="#3DD6B0"
+                                                    stroke="#1F2335"
+                                                    stroke-width="3"
+                                                ></circle>
+                                                <ellipse
+                                                    cx="60"
+                                                    cy="62"
+                                                    rx="33"
+                                                    ry="30"
+                                                    fill="#F2B279"
+                                                    stroke="#1F2335"
+                                                    stroke-width="3"
+                                                ></ellipse>
+                                                <ellipse
+                                                    cx="28"
+                                                    cy="60"
+                                                    rx="11"
+                                                    ry="22"
+                                                    transform="rotate(18 28 60)"
+                                                    fill="#C97B4A"
+                                                    stroke="#1F2335"
+                                                    stroke-width="3"
+                                                ></ellipse>
+                                                <ellipse
+                                                    cx="92"
+                                                    cy="60"
+                                                    rx="11"
+                                                    ry="22"
+                                                    transform="rotate(-18 92 60)"
+                                                    fill="#C97B4A"
+                                                    stroke="#1F2335"
+                                                    stroke-width="3"
+                                                ></ellipse>
+                                                <ellipse
+                                                    cx="60"
+                                                    cy="78"
+                                                    rx="17"
+                                                    ry="12"
+                                                    fill="#FFF1DC"
+                                                    stroke="#1F2335"
+                                                    stroke-width="3"
+                                                ></ellipse>
+                                                <path
+                                                    d="M56 88 Q60 98 64 88 Z"
+                                                    fill="#FF6B57"
+                                                    stroke="#1F2335"
+                                                    stroke-width="2.5"
+                                                    stroke-linejoin="round"
+                                                ></path>
+                                                <ellipse
+                                                    cx="60"
+                                                    cy="73"
+                                                    rx="6"
+                                                    ry="4.5"
+                                                    fill="#1F2335"
+                                                ></ellipse>
+                                                <circle
+                                                    cx="47"
+                                                    cy="58"
+                                                    r="5"
+                                                    fill="#1F2335"
+                                                ></circle>
+                                                <circle
+                                                    cx="73"
+                                                    cy="58"
+                                                    r="5"
+                                                    fill="#1F2335"
+                                                ></circle></svg
+                                            ><span
+                                                style="
+                                                    font-size: 13px;
+                                                    line-height: 18px;
+                                                    font-weight: 800;
+                                                    padding: 2px 10px;
+                                                    border-radius: 999px;
+                                                    background: #ffffff;
+                                                    border: 2px solid #1f2335;
+                                                "
+                                                >Bye, Luna!</span
+                                            ></span
+                                        >
+                                    </div>
+                                    <div
+                                        style="
+                                            position: absolute;
+                                            left: 50%;
+                                            top: 61.154%;
+                                            transform: translate(-50%, -50%);
+                                        "
+                                    >
+                                        <span
+                                            role="status"
+                                            style="
+                                                display: inline-flex;
+                                                align-items: center;
+                                                gap: 10px;
+                                                white-space: nowrap;
+                                                padding: 10px 16px;
+                                                border-radius: 14px;
+                                                background: #d5f7ee;
+                                                border: 2.5px solid #1f2335;
+                                                box-shadow: 4px 4px 0 #1f2335;
+                                                font-weight: 800;
+                                                font-size: 15px;
+                                            "
+                                            ><svg
+                                                width="20"
+                                                height="20"
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="#1F2335"
+                                                stroke-width="2.75"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                aria-hidden="true"
+                                                style="flex: none"
+                                            >
+                                                <path
+                                                    d="M20 6 9 17l-5-5"
+                                                ></path></svg
+                                            >Saved to Luna's history</span
+                                        >
+                                    </div></sc-if
+                                >
+                            </div>
+                        </div>
+                    </section>
+                    <aside
+                        aria-label="Patient panel"
+                        style="
+                            flex: 1 1 340px;
+                            min-width: 0;
+                            border-radius: 22px;
+                            background: #ffffff;
+                            border: 2.5px solid #1f2335;
+                            box-shadow: 6px 6px 0 #1f2335;
+                            padding: 20px;
+                            display: flex;
+                            flex-direction: column;
+                            gap: 16px;
+                        "
+                    >
+                        <sc-if
+                            value="{{ showNextUp }}"
+                            hint-placeholder-val="{{ true }}"
+                        >
+                            <div
+                                style="
+                                    display: flex;
+                                    flex-direction: column;
+                                    gap: 16px;
+                                "
+                            >
+                                <h2
+                                    style="
+                                        margin: 0;
+                                        font-family:
+                                            &quot;Fredoka&quot;, sans-serif;
+                                        font-weight: 600;
+                                        font-size: 20px;
+                                        line-height: 26px;
+                                    "
+                                >
+                                    Next up
+                                </h2>
+                                <div
+                                    style="
+                                        display: flex;
+                                        flex-direction: column;
+                                        gap: 12px;
+                                        padding: 16px;
+                                        border-radius: 16px;
+                                        background: #fff3c4;
+                                        border: 2.5px solid #1f2335;
+                                    "
+                                >
+                                    <span
+                                        style="
+                                            font-size: 13px;
+                                            line-height: 18px;
+                                            font-weight: 800;
+                                            letter-spacing: 0.08em;
+                                            text-transform: uppercase;
+                                        "
+                                        >Booked · 14:00</span
+                                    >
+                                    <div
+                                        style="
+                                            display: flex;
+                                            align-items: center;
+                                            gap: 12px;
+                                        "
+                                    >
+                                        <svg
+                                            width="56"
+                                            height="56"
+                                            viewBox="0 0 120 120"
+                                            aria-hidden="true"
+                                            style="flex: none"
+                                        >
+                                            <circle
+                                                cx="60"
+                                                cy="60"
+                                                r="56"
+                                                fill="#3DD6B0"
+                                                stroke="#1F2335"
+                                                stroke-width="3"
+                                            ></circle>
+                                            <ellipse
+                                                cx="60"
+                                                cy="62"
+                                                rx="33"
+                                                ry="30"
+                                                fill="#F2B279"
+                                                stroke="#1F2335"
+                                                stroke-width="3"
+                                            ></ellipse>
+                                            <ellipse
+                                                cx="28"
+                                                cy="60"
+                                                rx="11"
+                                                ry="22"
+                                                transform="rotate(18 28 60)"
+                                                fill="#C97B4A"
+                                                stroke="#1F2335"
+                                                stroke-width="3"
+                                            ></ellipse>
+                                            <ellipse
+                                                cx="92"
+                                                cy="60"
+                                                rx="11"
+                                                ry="22"
+                                                transform="rotate(-18 92 60)"
+                                                fill="#C97B4A"
+                                                stroke="#1F2335"
+                                                stroke-width="3"
+                                            ></ellipse>
+                                            <ellipse
+                                                cx="60"
+                                                cy="78"
+                                                rx="17"
+                                                ry="12"
+                                                fill="#FFF1DC"
+                                                stroke="#1F2335"
+                                                stroke-width="3"
+                                            ></ellipse>
+                                            <path
+                                                d="M56 88 Q60 98 64 88 Z"
+                                                fill="#FF6B57"
+                                                stroke="#1F2335"
+                                                stroke-width="2.5"
+                                                stroke-linejoin="round"
+                                            ></path>
+                                            <ellipse
+                                                cx="60"
+                                                cy="73"
+                                                rx="6"
+                                                ry="4.5"
+                                                fill="#1F2335"
+                                            ></ellipse>
+                                            <circle
+                                                cx="47"
+                                                cy="58"
+                                                r="5"
+                                                fill="#1F2335"
+                                            ></circle>
+                                            <circle
+                                                cx="73"
+                                                cy="58"
+                                                r="5"
+                                                fill="#1F2335"
+                                            ></circle>
+                                        </svg>
+                                        <span
+                                            style="
+                                                display: flex;
+                                                flex-direction: column;
+                                            "
+                                        >
+                                            <span
+                                                style="
+                                                    font-family:
+                                                        &quot;Fredoka&quot;,
+                                                        sans-serif;
+                                                    font-weight: 600;
+                                                    font-size: 20px;
+                                                    line-height: 26px;
+                                                "
+                                                >Luna</span
+                                            >
+                                            <span
+                                                style="
+                                                    font-size: 13px;
+                                                    line-height: 18px;
+                                                    font-weight: 600;
+                                                    color: #5b5f73;
+                                                "
+                                                >Sam's dog · 2 visits</span
+                                            >
+                                        </span>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        style="
+                                            display: inline-flex;
+                                            align-items: center;
+                                            justify-content: center;
+                                            gap: 8px;
+                                            font-family:
+                                                &quot;Fredoka&quot;, sans-serif;
+                                            font-weight: 600;
+                                            font-size: 18px;
+                                            padding: 12px 20px;
+                                            border-radius: 14px;
+                                            border: 2.5px solid #1f2335;
+                                            background: #ff6b57;
+                                            color: #1f2335;
+                                            text-decoration: none;
+                                            box-shadow: 4px 4px 0 #1f2335;
+                                            cursor: pointer;
+                                            white-space: nowrap;
+                                        "
+                                    >
+                                        Invite Luna
+                                    </button>
+                                </div>
+                                <div
+                                    style="
+                                        display: flex;
+                                        flex-direction: column;
+                                        gap: 4px;
+                                    "
+                                >
+                                    <span
+                                        style="
+                                            font-size: 13px;
+                                            line-height: 18px;
+                                            font-weight: 800;
+                                            letter-spacing: 0.08em;
+                                            text-transform: uppercase;
+                                        "
+                                        >From the live queue</span
+                                    >
+                                    <span
+                                        style="
+                                            font-size: 13px;
+                                            line-height: 18px;
+                                            font-weight: 600;
+                                            color: #5b5f73;
+                                        "
+                                        >Any pet waiting in the lobby. Calling
+                                        one takes it off its queue doctor.</span
+                                    >
+                                    <ul
+                                        style="
+                                            margin: 8px 0 0;
+                                            padding: 0;
+                                            list-style: none;
+                                        "
+                                    >
+                                        <li
+                                            style="
+                                                display: flex;
+                                                align-items: center;
+                                                gap: 10px;
+                                                padding: 8px 0;
+                                                border-top: 1px solid #e8e2d2;
+                                            "
+                                        >
+                                            <span
+                                                style="
+                                                    display: flex;
+                                                    filter: grayscale(1);
+                                                    opacity: 0.8;
+                                                "
+                                                ><svg
+                                                    width="36"
+                                                    height="36"
+                                                    viewBox="0 0 120 120"
+                                                    aria-hidden="true"
+                                                    style="flex: none"
+                                                >
+                                                    <circle
+                                                        cx="60"
+                                                        cy="60"
+                                                        r="56"
+                                                        fill="#5AB8FF"
+                                                        stroke="#1F2335"
+                                                        stroke-width="3"
+                                                    ></circle>
+                                                    <path
+                                                        d="M84 60 L106 40 L106 80 Z"
+                                                        fill="#FFD23F"
+                                                        stroke="#1F2335"
+                                                        stroke-width="3"
+                                                        stroke-linejoin="round"
+                                                    ></path>
+                                                    <path
+                                                        d="M44 40 Q56 22 70 40 Z"
+                                                        fill="#FFD23F"
+                                                        stroke="#1F2335"
+                                                        stroke-width="3"
+                                                        stroke-linejoin="round"
+                                                    ></path>
+                                                    <ellipse
+                                                        cx="54"
+                                                        cy="62"
+                                                        rx="34"
+                                                        ry="25"
+                                                        fill="#FF6B57"
+                                                        stroke="#1F2335"
+                                                        stroke-width="3"
+                                                    ></ellipse>
+                                                    <path
+                                                        d="M64 41 Q72 62 64 83"
+                                                        fill="none"
+                                                        stroke="#1F2335"
+                                                        stroke-width="3"
+                                                        stroke-linecap="round"
+                                                    ></path>
+                                                    <circle
+                                                        cx="38"
+                                                        cy="57"
+                                                        r="8"
+                                                        fill="#FFFFFF"
+                                                        stroke="#1F2335"
+                                                        stroke-width="3"
+                                                    ></circle>
+                                                    <circle
+                                                        cx="38"
+                                                        cy="57"
+                                                        r="3.5"
+                                                        fill="#1F2335"
+                                                    ></circle>
+                                                    <path
+                                                        d="M26 70 Q30 74 34 70"
+                                                        fill="none"
+                                                        stroke="#1F2335"
+                                                        stroke-width="2.5"
+                                                        stroke-linecap="round"
+                                                    ></path>
+                                                    <circle
+                                                        cx="96"
+                                                        cy="28"
+                                                        r="4"
+                                                        fill="#FFFFFF"
+                                                        stroke="#1F2335"
+                                                        stroke-width="2"
+                                                    ></circle>
+                                                    <circle
+                                                        cx="88"
+                                                        cy="18"
+                                                        r="2.5"
+                                                        fill="#FFFFFF"
+                                                        stroke="#1F2335"
+                                                        stroke-width="2"
+                                                    ></circle></svg
+                                            ></span>
+                                            <span
+                                                style="
+                                                    display: flex;
+                                                    flex-direction: column;
+                                                    flex: 1;
+                                                    min-width: 0;
+                                                "
+                                            >
+                                                <span
+                                                    style="
+                                                        font-weight: 800;
+                                                        font-size: 15px;
+                                                        line-height: 20px;
+                                                    "
+                                                    >Walk-in fish</span
+                                                >
+                                                <span
+                                                    style="
+                                                        font-size: 12px;
+                                                        line-height: 16px;
+                                                        font-weight: 600;
+                                                        color: #5b5f73;
+                                                    "
+                                                    >F05 · Dr. Fish · waiting
+                                                    0:51</span
+                                                >
+                                            </span>
+                                            <button
+                                                type="button"
+                                                style="
+                                                    display: inline-flex;
+                                                    align-items: center;
+                                                    justify-content: center;
+                                                    gap: 8px;
+                                                    font-family:
+                                                        &quot;Fredoka&quot;,
+                                                        sans-serif;
+                                                    font-weight: 600;
+                                                    font-size: 14px;
+                                                    padding: 6px 12px;
+                                                    border-radius: 14px;
+                                                    border: 2.5px solid #1f2335;
+                                                    background: #3dd6b0;
+                                                    color: #1f2335;
+                                                    text-decoration: none;
+                                                    box-shadow: 3px 3px 0
+                                                        #1f2335;
+                                                    cursor: pointer;
+                                                    white-space: nowrap;
+                                                "
+                                            >
+                                                Call
+                                            </button>
+                                        </li>
+                                        <li
+                                            style="
+                                                display: flex;
+                                                align-items: center;
+                                                gap: 10px;
+                                                padding: 8px 0;
+                                                border-top: 1px solid #e8e2d2;
+                                            "
+                                        >
+                                            <span
+                                                style="
+                                                    display: flex;
+                                                    filter: grayscale(1);
+                                                    opacity: 0.8;
+                                                "
+                                                ><svg
+                                                    width="36"
+                                                    height="36"
+                                                    viewBox="0 0 120 120"
+                                                    aria-hidden="true"
+                                                    style="flex: none"
+                                                >
+                                                    <circle
+                                                        cx="60"
+                                                        cy="60"
+                                                        r="56"
+                                                        fill="#3DD6B0"
+                                                        stroke="#1F2335"
+                                                        stroke-width="3"
+                                                    ></circle>
+                                                    <ellipse
+                                                        cx="60"
+                                                        cy="62"
+                                                        rx="33"
+                                                        ry="30"
+                                                        fill="#F2B279"
+                                                        stroke="#1F2335"
+                                                        stroke-width="3"
+                                                    ></ellipse>
+                                                    <ellipse
+                                                        cx="28"
+                                                        cy="60"
+                                                        rx="11"
+                                                        ry="22"
+                                                        transform="rotate(18 28 60)"
+                                                        fill="#C97B4A"
+                                                        stroke="#1F2335"
+                                                        stroke-width="3"
+                                                    ></ellipse>
+                                                    <ellipse
+                                                        cx="92"
+                                                        cy="60"
+                                                        rx="11"
+                                                        ry="22"
+                                                        transform="rotate(-18 92 60)"
+                                                        fill="#C97B4A"
+                                                        stroke="#1F2335"
+                                                        stroke-width="3"
+                                                    ></ellipse>
+                                                    <ellipse
+                                                        cx="60"
+                                                        cy="78"
+                                                        rx="17"
+                                                        ry="12"
+                                                        fill="#FFF1DC"
+                                                        stroke="#1F2335"
+                                                        stroke-width="3"
+                                                    ></ellipse>
+                                                    <path
+                                                        d="M56 88 Q60 98 64 88 Z"
+                                                        fill="#FF6B57"
+                                                        stroke="#1F2335"
+                                                        stroke-width="2.5"
+                                                        stroke-linejoin="round"
+                                                    ></path>
+                                                    <ellipse
+                                                        cx="60"
+                                                        cy="73"
+                                                        rx="6"
+                                                        ry="4.5"
+                                                        fill="#1F2335"
+                                                    ></ellipse>
+                                                    <circle
+                                                        cx="47"
+                                                        cy="58"
+                                                        r="5"
+                                                        fill="#1F2335"
+                                                    ></circle>
+                                                    <circle
+                                                        cx="73"
+                                                        cy="58"
+                                                        r="5"
+                                                        fill="#1F2335"
+                                                    ></circle></svg
+                                            ></span>
+                                            <span
+                                                style="
+                                                    display: flex;
+                                                    flex-direction: column;
+                                                    flex: 1;
+                                                    min-width: 0;
+                                                "
+                                            >
+                                                <span
+                                                    style="
+                                                        font-weight: 800;
+                                                        font-size: 15px;
+                                                        line-height: 20px;
+                                                    "
+                                                    >Walk-in dog</span
+                                                >
+                                                <span
+                                                    style="
+                                                        font-size: 12px;
+                                                        line-height: 16px;
+                                                        font-weight: 600;
+                                                        color: #5b5f73;
+                                                    "
+                                                    >D09 · Dr. Dog · waiting
+                                                    0:48</span
+                                                >
+                                            </span>
+                                            <button
+                                                type="button"
+                                                style="
+                                                    display: inline-flex;
+                                                    align-items: center;
+                                                    justify-content: center;
+                                                    gap: 8px;
+                                                    font-family:
+                                                        &quot;Fredoka&quot;,
+                                                        sans-serif;
+                                                    font-weight: 600;
+                                                    font-size: 14px;
+                                                    padding: 6px 12px;
+                                                    border-radius: 14px;
+                                                    border: 2.5px solid #1f2335;
+                                                    background: #3dd6b0;
+                                                    color: #1f2335;
+                                                    text-decoration: none;
+                                                    box-shadow: 3px 3px 0
+                                                        #1f2335;
+                                                    cursor: pointer;
+                                                    white-space: nowrap;
+                                                "
+                                            >
+                                                Call
+                                            </button>
+                                        </li>
+                                        <li
+                                            style="
+                                                display: flex;
+                                                align-items: center;
+                                                gap: 10px;
+                                                padding: 8px 0;
+                                                border-top: 1px solid #e8e2d2;
+                                            "
+                                        >
+                                            <span
+                                                style="
+                                                    display: flex;
+                                                    filter: grayscale(1);
+                                                    opacity: 0.8;
+                                                "
+                                                ><svg
+                                                    width="36"
+                                                    height="36"
+                                                    viewBox="0 0 120 120"
+                                                    aria-hidden="true"
+                                                    style="flex: none"
+                                                >
+                                                    <circle
+                                                        cx="60"
+                                                        cy="60"
+                                                        r="56"
+                                                        fill="#5AB8FF"
+                                                        stroke="#1F2335"
+                                                        stroke-width="3"
+                                                    ></circle>
+                                                    <path
+                                                        d="M30 52 L34 22 L52 38 Z"
+                                                        fill="#FFD23F"
+                                                        stroke="#1F2335"
+                                                        stroke-width="3"
+                                                        stroke-linejoin="round"
+                                                    ></path>
+                                                    <path
+                                                        d="M90 52 L86 22 L68 38 Z"
+                                                        fill="#FFD23F"
+                                                        stroke="#1F2335"
+                                                        stroke-width="3"
+                                                        stroke-linejoin="round"
+                                                    ></path>
+                                                    <ellipse
+                                                        cx="60"
+                                                        cy="68"
+                                                        rx="34"
+                                                        ry="29"
+                                                        fill="#FFD23F"
+                                                        stroke="#1F2335"
+                                                        stroke-width="3"
+                                                    ></ellipse>
+                                                    <circle
+                                                        cx="47"
+                                                        cy="63"
+                                                        r="5"
+                                                        fill="#1F2335"
+                                                    ></circle>
+                                                    <circle
+                                                        cx="73"
+                                                        cy="63"
+                                                        r="5"
+                                                        fill="#1F2335"
+                                                    ></circle>
+                                                    <path
+                                                        d="M55 75 L65 75 L60 81 Z"
+                                                        fill="#FF6B57"
+                                                    ></path></svg
+                                            ></span>
+                                            <span
+                                                style="
+                                                    display: flex;
+                                                    flex-direction: column;
+                                                    flex: 1;
+                                                    min-width: 0;
+                                                "
+                                            >
+                                                <span
+                                                    style="
+                                                        font-weight: 800;
+                                                        font-size: 15px;
+                                                        line-height: 20px;
+                                                    "
+                                                    >Walk-in cat</span
+                                                >
+                                                <span
+                                                    style="
+                                                        font-size: 12px;
+                                                        line-height: 16px;
+                                                        font-weight: 600;
+                                                        color: #5b5f73;
+                                                    "
+                                                    >C13 · Dr. Cat · waiting
+                                                    0:41</span
+                                                >
+                                            </span>
+                                            <button
+                                                type="button"
+                                                style="
+                                                    display: inline-flex;
+                                                    align-items: center;
+                                                    justify-content: center;
+                                                    gap: 8px;
+                                                    font-family:
+                                                        &quot;Fredoka&quot;,
+                                                        sans-serif;
+                                                    font-weight: 600;
+                                                    font-size: 14px;
+                                                    padding: 6px 12px;
+                                                    border-radius: 14px;
+                                                    border: 2.5px solid #1f2335;
+                                                    background: #3dd6b0;
+                                                    color: #1f2335;
+                                                    text-decoration: none;
+                                                    box-shadow: 3px 3px 0
+                                                        #1f2335;
+                                                    cursor: pointer;
+                                                    white-space: nowrap;
+                                                "
+                                            >
+                                                Call
+                                            </button>
+                                        </li>
+                                        <li
+                                            style="
+                                                display: flex;
+                                                align-items: center;
+                                                gap: 10px;
+                                                padding: 8px 0;
+                                                border-top: 1px solid #e8e2d2;
+                                            "
+                                        >
+                                            <span
+                                                style="
+                                                    display: flex;
+                                                    border-radius: 999px;
+                                                    box-shadow:
+                                                        0 0 0 2px #ffffff,
+                                                        0 0 0 4px #ffd23f;
+                                                "
+                                                ><svg
+                                                    width="36"
+                                                    height="36"
+                                                    viewBox="0 0 120 120"
+                                                    aria-hidden="true"
+                                                    style="flex: none"
+                                                >
+                                                    <circle
+                                                        cx="60"
+                                                        cy="60"
+                                                        r="56"
+                                                        fill="#5AB8FF"
+                                                        stroke="#1F2335"
+                                                        stroke-width="3"
+                                                    ></circle>
+                                                    <path
+                                                        d="M30 52 L34 22 L52 38 Z"
+                                                        fill="#FFD23F"
+                                                        stroke="#1F2335"
+                                                        stroke-width="3"
+                                                        stroke-linejoin="round"
+                                                    ></path>
+                                                    <path
+                                                        d="M90 52 L86 22 L68 38 Z"
+                                                        fill="#FFD23F"
+                                                        stroke="#1F2335"
+                                                        stroke-width="3"
+                                                        stroke-linejoin="round"
+                                                    ></path>
+                                                    <ellipse
+                                                        cx="60"
+                                                        cy="68"
+                                                        rx="34"
+                                                        ry="29"
+                                                        fill="#FFD23F"
+                                                        stroke="#1F2335"
+                                                        stroke-width="3"
+                                                    ></ellipse>
+                                                    <circle
+                                                        cx="47"
+                                                        cy="63"
+                                                        r="5"
+                                                        fill="#1F2335"
+                                                    ></circle>
+                                                    <circle
+                                                        cx="73"
+                                                        cy="63"
+                                                        r="5"
+                                                        fill="#1F2335"
+                                                    ></circle>
+                                                    <path
+                                                        d="M55 75 L65 75 L60 81 Z"
+                                                        fill="#FF6B57"
+                                                    ></path></svg
+                                            ></span>
+                                            <span
+                                                style="
+                                                    display: flex;
+                                                    flex-direction: column;
+                                                    flex: 1;
+                                                    min-width: 0;
+                                                "
+                                            >
+                                                <span
+                                                    style="
+                                                        font-weight: 800;
+                                                        font-size: 15px;
+                                                        line-height: 20px;
+                                                    "
+                                                    >Biscuit</span
+                                                >
+                                                <span
+                                                    style="
+                                                        font-size: 12px;
+                                                        line-height: 16px;
+                                                        font-weight: 600;
+                                                        color: #5b5f73;
+                                                    "
+                                                    >C14 · Sam's cat · waiting
+                                                    0:32</span
+                                                >
+                                            </span>
+                                            <button
+                                                type="button"
+                                                style="
+                                                    display: inline-flex;
+                                                    align-items: center;
+                                                    justify-content: center;
+                                                    gap: 8px;
+                                                    font-family:
+                                                        &quot;Fredoka&quot;,
+                                                        sans-serif;
+                                                    font-weight: 600;
+                                                    font-size: 14px;
+                                                    padding: 6px 12px;
+                                                    border-radius: 14px;
+                                                    border: 2.5px solid #1f2335;
+                                                    background: #3dd6b0;
+                                                    color: #1f2335;
+                                                    text-decoration: none;
+                                                    box-shadow: 3px 3px 0
+                                                        #1f2335;
+                                                    cursor: pointer;
+                                                    white-space: nowrap;
+                                                "
+                                            >
+                                                Call
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div></sc-if
+                        >
+                        <sc-if
+                            value="{{ showPatient }}"
+                            hint-placeholder-val="{{ false }}"
+                        >
+                            <div
+                                style="
+                                    display: flex;
+                                    flex-direction: column;
+                                    gap: 14px;
+                                "
+                            >
+                                <h2
+                                    style="
+                                        margin: 0;
+                                        font-family:
+                                            &quot;Fredoka&quot;, sans-serif;
+                                        font-weight: 600;
+                                        font-size: 20px;
+                                        line-height: 26px;
+                                    "
+                                >
+                                    Patient
+                                </h2>
+                                <div
+                                    style="
+                                        display: flex;
+                                        align-items: center;
+                                        gap: 12px;
+                                    "
+                                >
+                                    <svg
+                                        width="56"
+                                        height="56"
+                                        viewBox="0 0 120 120"
+                                        aria-hidden="true"
+                                        style="flex: none"
+                                    >
+                                        <circle
+                                            cx="60"
+                                            cy="60"
+                                            r="56"
+                                            fill="#3DD6B0"
+                                            stroke="#1F2335"
+                                            stroke-width="3"
+                                        ></circle>
+                                        <ellipse
+                                            cx="60"
+                                            cy="62"
+                                            rx="33"
+                                            ry="30"
+                                            fill="#F2B279"
+                                            stroke="#1F2335"
+                                            stroke-width="3"
+                                        ></ellipse>
+                                        <ellipse
+                                            cx="28"
+                                            cy="60"
+                                            rx="11"
+                                            ry="22"
+                                            transform="rotate(18 28 60)"
+                                            fill="#C97B4A"
+                                            stroke="#1F2335"
+                                            stroke-width="3"
+                                        ></ellipse>
+                                        <ellipse
+                                            cx="92"
+                                            cy="60"
+                                            rx="11"
+                                            ry="22"
+                                            transform="rotate(-18 92 60)"
+                                            fill="#C97B4A"
+                                            stroke="#1F2335"
+                                            stroke-width="3"
+                                        ></ellipse>
+                                        <ellipse
+                                            cx="60"
+                                            cy="78"
+                                            rx="17"
+                                            ry="12"
+                                            fill="#FFF1DC"
+                                            stroke="#1F2335"
+                                            stroke-width="3"
+                                        ></ellipse>
+                                        <path
+                                            d="M56 88 Q60 98 64 88 Z"
+                                            fill="#FF6B57"
+                                            stroke="#1F2335"
+                                            stroke-width="2.5"
+                                            stroke-linejoin="round"
+                                        ></path>
+                                        <ellipse
+                                            cx="60"
+                                            cy="73"
+                                            rx="6"
+                                            ry="4.5"
+                                            fill="#1F2335"
+                                        ></ellipse>
+                                        <circle
+                                            cx="47"
+                                            cy="58"
+                                            r="5"
+                                            fill="#1F2335"
+                                        ></circle>
+                                        <circle
+                                            cx="73"
+                                            cy="58"
+                                            r="5"
+                                            fill="#1F2335"
+                                        ></circle>
+                                    </svg>
+                                    <span
+                                        style="
+                                            display: flex;
+                                            flex-direction: column;
+                                        "
+                                    >
+                                        <span
+                                            style="
+                                                font-family:
+                                                    &quot;Fredoka&quot;,
+                                                    sans-serif;
+                                                font-weight: 600;
+                                                font-size: 20px;
+                                                line-height: 26px;
+                                            "
+                                            >Luna</span
+                                        >
+                                        <span
+                                            style="
+                                                font-size: 13px;
+                                                line-height: 18px;
+                                                font-weight: 600;
+                                                color: #5b5f73;
+                                            "
+                                            >Sam's dog · booked 14:00</span
+                                        >
+                                    </span>
+                                </div>
+                                <dl
+                                    style="
+                                        margin: 0;
+                                        display: grid;
+                                        grid-template-columns: auto 1fr;
+                                        gap: 6px 12px;
+                                        font-size: 14px;
+                                        line-height: 20px;
+                                    "
+                                >
+                                    <dt
+                                        style="color: #5b5f73; font-weight: 700"
+                                    >
+                                        Last visit
+                                    </dt>
+                                    <dd style="margin: 0; font-weight: 700">
+                                        2 Dec · Dr. Moss · "Bored. More fetch."
+                                    </dd>
+                                    <dt
+                                        style="color: #5b5f73; font-weight: 700"
+                                    >
+                                        Visits
+                                    </dt>
+                                    <dd style="margin: 0; font-weight: 700">
+                                        2 · <a href="#">Open history</a>
+                                    </dd>
+                                </dl>
+                                <p
+                                    style="
+                                        margin: 0;
+                                        padding: 12px 14px;
+                                        border-radius: 14px;
+                                        background: #fff0d6;
+                                        font-size: 15px;
+                                        line-height: 22px;
+                                    "
+                                >
+                                    Drag the stethoscope from the tray onto Luna
+                                    and hold it there to examine.
+                                </p>
+                            </div></sc-if
+                        >
+                        <sc-if
+                            value="{{ showForm }}"
+                            hint-placeholder-val="{{ false }}"
+                        >
+                            <form
+                                aria-labelledby="f-title"
+                                style="
+                                    display: flex;
+                                    flex-direction: column;
+                                    gap: 16px;
+                                "
+                            >
+                                <div
+                                    style="
+                                        display: flex;
+                                        align-items: center;
+                                        gap: 12px;
+                                    "
+                                >
+                                    <svg
+                                        width="48"
+                                        height="48"
+                                        viewBox="0 0 120 120"
+                                        aria-hidden="true"
+                                        style="flex: none"
+                                    >
+                                        <circle
+                                            cx="60"
+                                            cy="60"
+                                            r="56"
+                                            fill="#3DD6B0"
+                                            stroke="#1F2335"
+                                            stroke-width="3"
+                                        ></circle>
+                                        <ellipse
+                                            cx="60"
+                                            cy="62"
+                                            rx="33"
+                                            ry="30"
+                                            fill="#F2B279"
+                                            stroke="#1F2335"
+                                            stroke-width="3"
+                                        ></ellipse>
+                                        <ellipse
+                                            cx="28"
+                                            cy="60"
+                                            rx="11"
+                                            ry="22"
+                                            transform="rotate(18 28 60)"
+                                            fill="#C97B4A"
+                                            stroke="#1F2335"
+                                            stroke-width="3"
+                                        ></ellipse>
+                                        <ellipse
+                                            cx="92"
+                                            cy="60"
+                                            rx="11"
+                                            ry="22"
+                                            transform="rotate(-18 92 60)"
+                                            fill="#C97B4A"
+                                            stroke="#1F2335"
+                                            stroke-width="3"
+                                        ></ellipse>
+                                        <ellipse
+                                            cx="60"
+                                            cy="78"
+                                            rx="17"
+                                            ry="12"
+                                            fill="#FFF1DC"
+                                            stroke="#1F2335"
+                                            stroke-width="3"
+                                        ></ellipse>
+                                        <path
+                                            d="M56 88 Q60 98 64 88 Z"
+                                            fill="#FF6B57"
+                                            stroke="#1F2335"
+                                            stroke-width="2.5"
+                                            stroke-linejoin="round"
+                                        ></path>
+                                        <ellipse
+                                            cx="60"
+                                            cy="73"
+                                            rx="6"
+                                            ry="4.5"
+                                            fill="#1F2335"
+                                        ></ellipse>
+                                        <circle
+                                            cx="47"
+                                            cy="58"
+                                            r="5"
+                                            fill="#1F2335"
+                                        ></circle>
+                                        <circle
+                                            cx="73"
+                                            cy="58"
+                                            r="5"
+                                            fill="#1F2335"
+                                        ></circle>
+                                    </svg>
+                                    <span
+                                        style="
+                                            display: flex;
+                                            flex-direction: column;
+                                        "
+                                    >
+                                        <span
+                                            id="f-title"
+                                            style="
+                                                font-family:
+                                                    &quot;Fredoka&quot;,
+                                                    sans-serif;
+                                                font-weight: 600;
+                                                font-size: 20px;
+                                                line-height: 26px;
+                                            "
+                                            >Luna's visit</span
+                                        >
+                                        <span
+                                            style="
+                                                font-size: 13px;
+                                                line-height: 18px;
+                                                font-weight: 600;
+                                                color: #5b5f73;
+                                            "
+                                            >Examined · 14:12</span
+                                        >
+                                    </span>
+                                </div>
+                                <div
+                                    style="
+                                        display: flex;
+                                        flex-direction: column;
+                                        gap: 8px;
+                                    "
+                                >
+                                    <label
+                                        for="diag"
+                                        style="
+                                            font-size: 13px;
+                                            line-height: 18px;
+                                            font-weight: 800;
+                                            letter-spacing: 0.08em;
+                                            text-transform: uppercase;
+                                        "
+                                        >Diagnosis</label
+                                    >
+                                    <div style="display: flex; gap: 8px">
+                                        <input
+                                            id="diag"
+                                            type="text"
+                                            value="Not enough cuddles"
+                                            style="
+                                                flex: 1;
+                                                min-width: 0;
+                                                font-family:
+                                                    &quot;Nunito&quot;,
+                                                    sans-serif;
+                                                font-size: 17px;
+                                                font-weight: 700;
+                                                padding: 10px 12px;
+                                                border-radius: 14px;
+                                                border: 2.5px solid #1f2335;
+                                                background: #ffffff;
+                                                color: #1f2335;
+                                            "
+                                        />
+                                        <button
+                                            type="button"
+                                            aria-label="Pick another diagnosis"
+                                            style="
+                                                flex: none;
+                                                width: 48px;
+                                                border-radius: 14px;
+                                                border: 2.5px solid #1f2335;
+                                                background: #ffffff;
+                                                box-shadow: 3px 3px 0 #1f2335;
+                                                display: flex;
+                                                align-items: center;
+                                                justify-content: center;
+                                                cursor: pointer;
+                                            "
+                                        >
+                                            <svg
+                                                width="20"
+                                                height="20"
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="#1F2335"
+                                                stroke-width="2.25"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                aria-hidden="true"
+                                                style="flex: none"
+                                            >
+                                                <path d="m18 14 4 4-4 4"></path>
+                                                <path d="m18 2 4 4-4 4"></path>
+                                                <path
+                                                    d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-7.6a4 4 0 0 1 3.3-1.7H22"
+                                                ></path>
+                                                <path
+                                                    d="M2 6h1.972a4 4 0 0 1 3.289 1.739"
+                                                ></path>
+                                                <path
+                                                    d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"
+                                                ></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <span
+                                        style="
+                                            font-size: 13px;
+                                            line-height: 18px;
+                                            font-weight: 600;
+                                            color: #5b5f73;
+                                        "
+                                        >Picked at random from: Hungry, A bit
+                                        sad, Not enough cuddles, Under-played,
+                                        Sleepy, Bored. You can edit it.</span
+                                    >
+                                </div>
+                                <fieldset
+                                    style="
+                                        margin: 0;
+                                        padding: 0;
+                                        border: 0;
+                                        display: flex;
+                                        flex-direction: column;
+                                        gap: 8px;
+                                    "
+                                >
+                                    <legend
+                                        style="
+                                            padding: 0;
+                                            margin-bottom: 8px;
+                                            font-size: 13px;
+                                            line-height: 18px;
+                                            font-weight: 800;
+                                            letter-spacing: 0.08em;
+                                            text-transform: uppercase;
+                                        "
+                                    >
+                                        Treatment
+                                    </legend>
+                                    <div
+                                        style="
+                                            display: grid;
+                                            grid-template-columns: repeat(
+                                                2,
+                                                minmax(0, 1fr)
+                                            );
+                                            gap: 10px;
+                                        "
+                                    >
+                                        <button
+                                            type="button"
+                                            aria-pressed="false"
+                                            style="
+                                                min-height: 56px;
+                                                padding: 10px 12px;
+                                                border-radius: 14px;
+                                                background: #ffffff;
+                                                border: 2.5px solid #1f2335;
+                                                font-family:
+                                                    &quot;Nunito&quot;,
+                                                    sans-serif;
+                                                font-weight: 800;
+                                                font-size: 14px;
+                                                line-height: 18px;
+                                                color: #1f2335;
+                                                text-align: left;
+                                                cursor: pointer;
+                                            "
+                                        >
+                                            Buy a tasty treat</button
+                                        ><button
+                                            type="button"
+                                            aria-pressed="false"
+                                            style="
+                                                min-height: 56px;
+                                                padding: 10px 12px;
+                                                border-radius: 14px;
+                                                background: #ffffff;
+                                                border: 2.5px solid #1f2335;
+                                                font-family:
+                                                    &quot;Nunito&quot;,
+                                                    sans-serif;
+                                                font-weight: 800;
+                                                font-size: 14px;
+                                                line-height: 18px;
+                                                color: #1f2335;
+                                                text-align: left;
+                                                cursor: pointer;
+                                            "
+                                        >
+                                            Play 30 min a day</button
+                                        ><button
+                                            type="button"
+                                            aria-pressed="true"
+                                            style="
+                                                min-height: 56px;
+                                                padding: 10px 12px;
+                                                border-radius: 14px;
+                                                background: #fff3c4;
+                                                border: 2.5px solid #1f2335;
+                                                box-shadow: 0 0 0 3px #ffd23f;
+                                                font-family:
+                                                    &quot;Nunito&quot;,
+                                                    sans-serif;
+                                                font-weight: 800;
+                                                font-size: 14px;
+                                                line-height: 18px;
+                                                color: #1f2335;
+                                                text-align: left;
+                                                cursor: pointer;
+                                            "
+                                        >
+                                            Cuddles: 3 min, 5 times a day</button
+                                        ><button
+                                            type="button"
+                                            aria-pressed="true"
+                                            style="
+                                                min-height: 56px;
+                                                padding: 10px 12px;
+                                                border-radius: 14px;
+                                                background: #fff3c4;
+                                                border: 2.5px solid #1f2335;
+                                                box-shadow: 0 0 0 3px #ffd23f;
+                                                font-family:
+                                                    &quot;Nunito&quot;,
+                                                    sans-serif;
+                                                font-weight: 800;
+                                                font-size: 14px;
+                                                line-height: 18px;
+                                                color: #1f2335;
+                                                text-align: left;
+                                                cursor: pointer;
+                                            "
+                                        >
+                                            Get a new toy</button
+                                        ><button
+                                            type="button"
+                                            aria-pressed="false"
+                                            style="
+                                                min-height: 56px;
+                                                padding: 10px 12px;
+                                                border-radius: 14px;
+                                                background: #ffffff;
+                                                border: 2.5px solid #1f2335;
+                                                font-family:
+                                                    &quot;Nunito&quot;,
+                                                    sans-serif;
+                                                font-weight: 800;
+                                                font-size: 14px;
+                                                line-height: 18px;
+                                                color: #1f2335;
+                                                text-align: left;
+                                                cursor: pointer;
+                                            "
+                                        >
+                                            Longer walks</button
+                                        ><button
+                                            type="button"
+                                            aria-pressed="false"
+                                            style="
+                                                min-height: 56px;
+                                                padding: 10px 12px;
+                                                border-radius: 14px;
+                                                background: #ffffff;
+                                                border: 2.5px solid #1f2335;
+                                                font-family:
+                                                    &quot;Nunito&quot;,
+                                                    sans-serif;
+                                                font-weight: 800;
+                                                font-size: 14px;
+                                                line-height: 18px;
+                                                color: #1f2335;
+                                                text-align: left;
+                                                cursor: pointer;
+                                            "
+                                        >
+                                            Nap in the sun</button
+                                        ><button
+                                            type="button"
+                                            aria-pressed="false"
+                                            style="
+                                                min-height: 56px;
+                                                padding: 10px 12px;
+                                                border-radius: 14px;
+                                                background: transparent;
+                                                border: 2.5px dashed #1f2335;
+                                                font-family:
+                                                    &quot;Nunito&quot;,
+                                                    sans-serif;
+                                                font-weight: 800;
+                                                font-size: 14px;
+                                                line-height: 18px;
+                                                color: #1f2335;
+                                                text-align: left;
+                                                cursor: pointer;
+                                                display: flex;
+                                                align-items: center;
+                                                gap: 8px;
+                                            "
+                                        >
+                                            <svg
+                                                width="16"
+                                                height="16"
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="#1F2335"
+                                                stroke-width="2.25"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                aria-hidden="true"
+                                                style="flex: none"
+                                            >
+                                                <path
+                                                    d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                                                ></path></svg
+                                            >Write my own
+                                        </button>
+                                    </div>
+                                </fieldset>
+                                <button
+                                    type="submit"
+                                    style="
+                                        display: inline-flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        gap: 8px;
+                                        font-family:
+                                            &quot;Fredoka&quot;, sans-serif;
+                                        font-weight: 600;
+                                        font-size: 18px;
+                                        padding: 12px 20px;
+                                        border-radius: 14px;
+                                        border: 2.5px solid #1f2335;
+                                        background: #3dd6b0;
+                                        color: #1f2335;
+                                        text-decoration: none;
+                                        box-shadow: 4px 4px 0 #1f2335;
+                                        cursor: pointer;
+                                        white-space: nowrap;
+                                    "
+                                >
+                                    <svg
+                                        width="20"
+                                        height="20"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="#1F2335"
+                                        stroke-width="2.75"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                        style="flex: none"
+                                    >
+                                        <path d="M20 6 9 17l-5-5"></path></svg
+                                    >Finish visit
+                                </button>
+                                <span
+                                    style="
+                                        font-size: 13px;
+                                        line-height: 18px;
+                                        font-weight: 600;
+                                        color: #5b5f73;
+                                    "
+                                    >Saved to your visits and to Luna's
+                                    history.</span
+                                >
+                            </form></sc-if
+                        >
+                    </aside>
+                </main>
+            </div>
+        </x-dc>
+        <script
+            type="text/x-dc"
+            data-dc-script
+            data-props='{"state":{"editor":"enum","options":["empty","invited","examining","form","done"],"default":"examining"},"$preview":{"width":1440,"height":1000}}'
+        >
+            class Component extends DCLogic {
+              renderVals() {
+                const s = this.props.state ?? 'examining';
+                const onTable = s === 'invited' || s === 'examining' || s === 'form';
+                return {
+                  isEmpty: s === 'empty',
+                  isInvited: s === 'invited',
+                  isExamining: s === 'examining',
+                  isDone: s === 'done',
+                  onTable: onTable,
+                  stethoInTray: s !== 'examining',
+                  stethoOut: s === 'examining',
+                  showNextUp: s === 'empty' || s === 'done',
+                  showPatient: s === 'invited' || s === 'examining',
+                  showForm: s === 'form',
+                  roomLabel: s === 'empty' ? 'Visit room, empty.' : s === 'done' ? 'Luna walks out of the visit room.' : 'Luna the dog is on the exam table.'
+                };
+              }
+            }
+        </script>
+    </body>
+</html>

@@ -1,5 +1,6 @@
 dist
 coverage
+design
 pnpm-lock.yaml
 playwright-report
 test-results
