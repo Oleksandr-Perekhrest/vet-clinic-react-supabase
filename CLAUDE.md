@@ -77,6 +77,8 @@ No dark mode: `@custom-variant dark` is not defined; `dark:` classes in shadcn c
 
 Design-system presets live in `src/lib/motion.ts` (durations, easings, `spring` and softer `bounce`, plus `fadeIn` / `popIn` / `dropIn` variants and their reduced-motion opacity-only counterparts). Always consume them via `useMotionPreset()` — it picks the reduced set when `useReducedMotion()` is `true`. Never hand-roll durations or spring configs in components.
 
+The app is wrapped once in `<MotionConfig reducedMotion="user">` (in `src/main.tsx`). That makes Motion disable transform and layout animations globally for users with `prefers-reduced-motion`, which covers more than just our presets — any `motion.*` component anywhere in the tree honours the user's setting without each call site having to check.
+
 Motion is for appear/exit (`<Appear>`), list reordering and new/removed items (`<AnimatedList>` from `src/components/motion/`), and pet reactions (`<AnimatedPet>`). Buttons keep their CSS press transitions — do not wrap them in motion components (would break `asChild` composition with Radix Slot).
 
 **Work mode uses fades and reorders only.** `Appear` and `AnimatedList` consult `useMode()` and swap `popIn` / `dropIn` for `fadeIn` in Work. `AnimatedPet` falls back to the static `PetAvatar` in Work mode or when reduced motion is on — no blink, ear wiggle or hop.

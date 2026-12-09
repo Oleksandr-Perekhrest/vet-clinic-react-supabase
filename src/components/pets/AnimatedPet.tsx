@@ -2,6 +2,7 @@
 import { motion, useReducedMotion, useAnimationControls } from "motion/react";
 import {
     useRef,
+    useMemo,
     type Ref,
     useEffect,
     useCallback,
@@ -67,7 +68,7 @@ export function AnimatedPet({
     const petControls = useAnimationControls();
     const eyesControls = useAnimationControls();
     const earsControls = useAnimationControls();
-    const firstReactionRef = useRef(true);
+    const prevReactionRef = useRef(reaction);
 
     const staticFallback = mode === "work" || shouldReduce === true;
 
@@ -107,15 +108,22 @@ export function AnimatedPet({
         };
     }, [eyesControls, staticFallback]);
 
-    // reaction counter → hop (skip initial mount)
+    // reaction counter → hop (only when it actually changes — survives StrictMode double-mount)
     useEffect(() => {
         if (staticFallback) return;
-        if (firstReactionRef.current) {
-            firstReactionRef.current = false;
-            return;
+        if (reaction !== prevReactionRef.current) {
+            prevReactionRef.current = reaction;
+            hop();
         }
-        hop();
     }, [reaction, hop, staticFallback]);
+
+    const partsMap = useMemo<AnimatedPartsMap>(
+        () => ({
+            eyes: { animate: eyesControls },
+            ears: { animate: earsControls },
+        }),
+        [eyesControls, earsControls],
+    );
 
     if (staticFallback) {
         return (
@@ -131,11 +139,6 @@ export function AnimatedPet({
 
     const SpeciesSvg = SPECIES_COMPONENTS[species];
     const accessibleTitle = title ?? SPECIES_LABELS[species];
-
-    const partsMap: AnimatedPartsMap = {
-        eyes: { animate: eyesControls },
-        ears: { animate: earsControls },
-    };
 
     const handleHoverStart = () => {
         void earsControls.start(

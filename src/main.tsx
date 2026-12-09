@@ -1,5 +1,6 @@
 // outsource dependencies
 import { StrictMode } from "react";
+import { MotionConfig } from "motion/react";
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/nunito";
 import "@fontsource-variable/fredoka";
@@ -21,8 +22,10 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
     <StrictMode>
-        <QueryClientProvider client={queryClient}>
-            <RouterProvider router={router} />
-        </QueryClientProvider>
+        <MotionConfig reducedMotion="user">
+            <QueryClientProvider client={queryClient}>
+                <RouterProvider router={router} />
+            </QueryClientProvider>
+        </MotionConfig>
     </StrictMode>,
 );
