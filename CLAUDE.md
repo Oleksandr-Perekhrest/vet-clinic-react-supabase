@@ -8,10 +8,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Stack
 
-**Current:** Vite 8, React 19, TypeScript 6 (pinned to `~6.0` — `typescript-eslint` does not support TS 7 yet; do not upgrade), TanStack Router 1.170.46 (file-based, `src/routes/`), TanStack Query 5.108.4, Tailwind CSS v4, shadcn/ui (radix-nova preset, Radix primitives, Lucide icons).
+**Current:** Vite 8, React 19, TypeScript 6 (pinned to `~6.0` — `typescript-eslint` does not support TS 7 yet; do not upgrade), TanStack Router 1.170.46 (file-based, `src/routes/`), TanStack Query 5.108.4, Tailwind CSS v4, shadcn/ui (radix-nova preset, Radix primitives, Lucide icons), Motion (`motion/react`, v15).
 
 **Planned — not installed; do not add unless the task asks:**
-Motion, React Hook Form + Zod, Supabase (Postgres, Auth, RLS, Realtime, Edge Functions), Vitest + Testing Library, pgTAP.
+React Hook Form + Zod, Supabase (Postgres, Auth, RLS, Realtime, Edge Functions), Vitest + Testing Library, pgTAP.
 
 ## Environment
 
@@ -72,6 +72,18 @@ No dark mode: `@custom-variant dark` is not defined; `dark:` classes in shadcn c
 **Play / Work modes:** Play is the default; no attribute needed. Use `<ModeProvider mode="work">` (from `@/components/ui/mode`) instead of a raw `data-mode` attribute; it renders `<div data-mode={mode}>` and exposes `useMode()` to descendants via context. The `work:` Tailwind variant (defined in `src/styles/theme.css`) applies `work:*` classes when the element or any ancestor carries `data-mode="work"`. Radix portals (e.g. `SelectContent`) render outside the DOM tree and do not inherit the ancestor's `data-mode`; every portaled UI component must call `useMode()` and set `data-mode={mode}` on its portal root to restore the variant inside the portal.
 
 **Toasts are always Play-style.** The `<Toaster>` (from `@/components/ui/sonner`) does not use `useMode()` and renders its toy clinic style regardless of the surrounding mode context. Never add work-mode overrides to toast styling.
+
+## Motion
+
+Design-system presets live in `src/lib/motion.ts` (durations, easings, `spring` and softer `bounce`, plus `fadeIn` / `popIn` / `dropIn` variants and their reduced-motion opacity-only counterparts). Always consume them via `useMotionPreset()` — it picks the reduced set when `useReducedMotion()` is `true`. Never hand-roll durations or spring configs in components.
+
+The app is wrapped once in `<MotionConfig reducedMotion="user">` (in `src/main.tsx`). That makes Motion disable transform and layout animations globally for users with `prefers-reduced-motion`, which covers more than just our presets — any `motion.*` component anywhere in the tree honours the user's setting without each call site having to check.
+
+Motion is for appear/exit (`<Appear>`), list reordering and new/removed items (`<AnimatedList>` from `src/components/motion/`), and pet reactions (`<AnimatedPet>`). Buttons keep their CSS press transitions — do not wrap them in motion components (would break `asChild` composition with Radix Slot).
+
+**Work mode uses fades and reorders only.** `Appear` and `AnimatedList` consult `useMode()` and swap `popIn` / `dropIn` for `fadeIn` in Work. `AnimatedPet` falls back to the static `PetAvatar` in Work mode or when reduced motion is on — no blink, ear wiggle or hop.
+
+**Pet parts animation.** Species SVGs (`Cat`, `Dog`, …) render each `<g data-part>` through the `<Part>` helper in `src/components/pets/animated-parts.tsx`, which reads `AnimatedPartsContext` and upgrades the group to `<motion.g>` only when a parent provides motion props for that part. The default context is `null`, so plain `PetAvatar` keeps rendering lightweight static `<g>` elements. `AnimatedPet` drives the `eyes` and `ears` parts through `useAnimationControls` and wraps the whole svg in a `motion.span` for the hop.
 
 ## Testing
 
